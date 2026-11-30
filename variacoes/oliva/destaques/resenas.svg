@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"><style>@font-face{font-family:Gloock;src:url(../../../v6g/fonts/gloock-400.woff2)}</style>
+<defs><radialGradient id="b" cx="540" cy="960" r="620" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1A2118" stop-opacity=".55"/><stop offset=".6" stop-color="#1A2118" stop-opacity=".18"/><stop offset="1" stop-color="#1A2118" stop-opacity="0"/></radialGradient></defs>
+<rect width="1080" height="1920" fill="#15100D"/><rect width="1080" height="1920" fill="url(#b)"/>
+<g transform="translate(322.5,700) scale(1.45)"><g fill="none" stroke="#D9B77E" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M128 70c-55 15-85 60-85 115v50h80v-80H70c0-30 20-55 58-65"/><path d="M248 70c-55 15-85 60-85 115v50h80v-80h-53c0-30 20-55 58-65"/></g></g>
+<g stroke-linecap="round"><line x1="440" y1="1200" x2="522" y2="1200" stroke="#B8925A" stroke-width="6"/><line x1="558" y1="1200" x2="640" y2="1200" stroke="#B8925A" stroke-width="6"/></g><path d="M540 1186 L554 1200 L540 1214 L526 1200 Z" fill="#D9B77E"/>
+</svg>
