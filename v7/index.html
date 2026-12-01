@@ -398,8 +398,9 @@ footer .copia{margin-top:14px}
 .sel-f{display:block;width:min(300px,100%);aspect-ratio:4/5;margin:0 auto 18px;border-radius:20px;overflow:hidden}.sel-f[hidden]{display:none}.sel-f img{width:100%;height:100%;object-fit:cover;display:block}
 /* o recorte reto de entrada deixava o topo da foto chato dentro do arco; o arco ja recorta */
 .foto-arco img{clip-path:none!important;animation:none!important}
-/* teste (02/12): a borda da foto do Sobre se dissolve no roxo da secao, como a transicao entre secoes */
-.foto-arco picture{-webkit-mask-image:radial-gradient(ellipse 58% 60% at 50% 47%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 58% 60% at 50% 47%,#000 58%,transparent 100%)}
+/* teste (02/12): so a borda da foto, ao longo do arco, se dissolve no roxo da secao (a pessoa fica inteira) */
+.foto-arco{position:relative}
+.foto-arco::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 34px 12px var(--bg)}
 .tx-tira ul{grid-template-columns:repeat(2,minmax(0,1fr))}
 
 /* v6k Opiniones. Ideia: Magic UI Marquee e Aceternity testimonial-section; reescrito em CSS/JS puro */
