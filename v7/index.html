@@ -425,10 +425,9 @@ footer .copia{margin-top:14px}
 .rv-fonte{display:inline-block;margin-top:2px;padding:12px 0;color:var(--ouro-claro);line-height:1.4}
 .mq-pos{margin:0 auto 0 0;align-self:center;font-size:.9rem;color:var(--tinta-2)}
 @media(min-width:860px) and (prefers-reduced-motion:no-preference){
- .mq-ic{display:inline-flex}.mq-pos{display:none}
+ .mq-ic{display:inline-flex}
  .mq.manual{overflow-x:auto;scroll-snap-type:x mandatory;padding-left:max(20px,calc((100vw - 1080px)/2 + 20px))}
  .mq.manual .mq-l{animation:none;min-width:0;justify-content:flex-start}.mq.manual .mq-c{display:none}
- .mq.manual+.mq-ctl .mq-pos{display:block}
 }
 </style><style>.vx{position:fixed;z-index:40;top:max(8px,env(safe-area-inset-top));right:8px;display:flex;align-items:center;height:48px;border-radius:999px;background:rgba(21,16,13,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(217,183,126,.5);color:#F3EBE1;font:600 .8rem/1 "Plus Jakarta Sans",system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.3)}
 .vx a,.vx span{display:inline-flex;align-items:center;justify-content:center;min-width:48px;min-height:48px;color:inherit;text-decoration:none;border-radius:999px}
@@ -769,7 +768,7 @@ html[data-v=D].mostra.tx-ve .barra{opacity:0;visibility:hidden}
 <div class="precos-cab">
 <p class="pilula"><span aria-hidden="true"></span>Servicios y precios</p>
 <h2 id="t-servicios">Elige un servicio.<br><em>Te digo cómo lo hago.</em></h2>
-<p class="precos-i">Toca una línea del ticket.</p>
+<p class="precos-i">Toca un servicio y mira cómo trabajo.</p>
 </div>
 <div class="ticket" role="group" aria-label="Lista de precios">
 <p class="tk-t">Precios</p><p class="tk-s">Juliana Oliveira · Alicante</p>
@@ -1044,7 +1043,7 @@ var p=document.querySelector('.mq-pausa'),pos=document.querySelector('.mq-pos'),
  N=m.querySelectorAll('.mq-l:not(.mq-c) .rv').length;
 function manual(on){m.classList.toggle('manual',on);if(p)p.setAttribute('aria-pressed',on);indica()}
 function passo(){var c=m.querySelector('.rv');return c.offsetWidth+16}
-function indica(){if(pos)pos.textContent=(Math.min(N,Math.round(m.scrollLeft/passo())+1))+' / '+N}
+function indica(){if(!pos)return;pos.textContent=(mov.matches&&!m.classList.contains('manual'))?N+' reseñas':'Reseña '+Math.min(N,Math.round(m.scrollLeft/passo())+1)+' de '+N}
 function vai(d){if(mov.matches&&!m.classList.contains('manual'))manual(true);
  m.scrollBy({left:d*passo(),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 if(p)p.addEventListener('click',function(){manual(!m.classList.contains('manual'))});
