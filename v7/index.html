@@ -420,6 +420,8 @@ footer .copia{margin-top:14px}
 @keyframes mq-roda{to{transform:translateX(calc(-100% - var(--mq-gap)))}}
 </style><style>
 /* v7: servicios con foto, opiniones (posicao, setas e teclado em modo movimento) */
+/* o recorte reto de entrada deixava o topo da foto chato dentro do arco; o arco ja recorta */
+.foto-arco img{clip-path:none!important;animation:none!important}
 .sel-f{display:block;width:min(220px,60%);aspect-ratio:4/5;margin:0 0 16px;border-radius:20px;overflow:hidden}.sel-f[hidden]{display:none}.sel-f img{width:100%;height:100%;object-fit:cover;display:block}
 .tx-tira ul{grid-template-columns:repeat(2,minmax(0,1fr))}
 .mq-pos{margin:0 auto 0 0;align-self:center;font-size:.9rem;color:var(--tinta-2)}
