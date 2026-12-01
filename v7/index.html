@@ -410,6 +410,9 @@ footer .copia{margin-top:14px}
 .hero2 .p-nova .p-fundo img{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 68%,transparent 97%),linear-gradient(to right,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 68%,transparent 97%),linear-gradient(to right,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
 .hero2 .p-nova .p-figura img{-webkit-mask-image:none;mask-image:none}
 .hero2 .p-nova::after{display:none}
+/* entrada mais curta: a animacao longa da foto empurrava o Speed Index do PageSpeed para ~4 s */
+.hero2 .p-nova picture,.hero2 .p-nova .p-nome{animation-duration:.5s!important;animation-delay:0s!important}
+.hero2 .tela-pe>*{animation-duration:.45s!important;animation-delay:.15s!important}
 
 /* v6k Opiniones. Ideia: Magic UI Marquee e Aceternity testimonial-section; reescrito em CSS/JS puro */
 .opinan{--mq-gap:16px;overflow:hidden}
