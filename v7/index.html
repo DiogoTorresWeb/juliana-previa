@@ -363,7 +363,7 @@ footer{min-height:clamp(380px,56svh,520px)}
 footer .wrap{width:100%}
 footer .copia{margin-top:18px;font-size:.82rem;color:var(--tinta-2)}
 
-</style><link rel="preload" as="image" type="image/avif" media="(max-width: 859px)" imagesrcset="img/hero-retrato-480.avif 480w, img/hero-retrato-720.avif 720w, img/hero-retrato-900.avif 900w" imagesizes="100vw" fetchpriority="high"><link rel="preload" as="image" type="image/avif" media="(min-width: 860px)" imagesrcset="img/hero-paisagem-960.avif 960w, img/hero-paisagem-1440.avif 1440w, img/hero-paisagem-1920.avif 1920w" imagesizes="100vw" fetchpriority="high"><link rel="preload" href="fonts/gloock-400.woff2" as="font" type="font/woff2" crossorigin><style id="nome-gloock">@font-face{font-family:"Gloock";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/gloock-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}.p-nome,.hero2 .p-nome,.fecho2 .p-nome{font-family:"Gloock",Georgia,serif!important;font-weight:400!important;letter-spacing:0!important}.hero2 .p-nome,.fecho2 .p-nome{text-transform:none!important}</style><style>
+</style><link rel="preload" as="image" type="image/avif" imagesrcset="img/hero-retrato-480.avif 480w, img/hero-retrato-720.avif 720w, img/hero-retrato-900.avif 900w, img/hero-retrato-1240.avif 1240w" imagesizes="(min-width: 860px) 70svh, 120vw" fetchpriority="high"><link rel="preload" href="fonts/gloock-400.woff2" as="font" type="font/woff2" crossorigin><style id="nome-gloock">@font-face{font-family:"Gloock";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/gloock-400.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}.p-nome,.hero2 .p-nome,.fecho2 .p-nome{font-family:"Gloock",Georgia,serif!important;font-weight:400!important;letter-spacing:0!important}.hero2 .p-nome,.fecho2 .p-nome{text-transform:none!important}</style><style>
 footer{margin-top:0}
 
 html[data-v5] .top a.cta{min-height:48px;padding:0 6px}
@@ -403,16 +403,14 @@ footer .copia{margin-top:14px}
 .foto-arco::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 34px 12px var(--bg)}
 .tx-tira ul{grid-template-columns:repeat(2,minmax(0,1fr))}
 
-/* hero novo: foto de estudio em tela cheia, nome e botoes empilhados sobre o peito dela */
-.hero3{background:#15100D}
-.hero3 .h3-foto{position:absolute;inset:62px 0 auto 0;z-index:0}
-.hero3 .h3-foto img{width:100%;height:auto;display:block;-webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 78%,transparent);mask-image:linear-gradient(180deg,transparent,#000 12%,#000 78%,transparent)}
-.hero3::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(21,16,13,0) 38%,rgba(21,16,13,.55) 62%,rgba(21,16,13,.94) 100%)}
-.hero3 .tela-pe{z-index:3;background:none;padding:0 20px 28px;gap:12px}
-.hero3 .h3-prova{display:inline-block;margin-top:6px;font-weight:500;letter-spacing:.14em;color:var(--tinta-2)}.hero3 .h3-nome{position:absolute;z-index:3;left:0;right:0;top:calc(var(--topo,56px) + 14px);margin:0;padding:0 16px;font-family:"Gloock",Georgia,serif;font-weight:400;font-size:clamp(2.3rem,11.4vw,4.6rem);line-height:1;letter-spacing:0;text-align:center;color:var(--tinta);white-space:nowrap;animation:pe-entra .8s .2s both}
-.hero3 .h3-nome .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media(min-width:860px){.hero3 .h3-foto{inset:0}.hero3 .h3-foto img{height:100%;object-fit:cover;object-position:50% 20%;-webkit-mask-image:none;mask-image:none}.hero3 .h3-nome{font-size:clamp(3.4rem,6.2vw,6.4rem);top:calc(var(--topo,56px) + 18px)}.hero3 .tela-pe{padding-bottom:44px}}
-@media(prefers-reduced-motion:reduce){.hero3 .tela-pe>*,.hero3 .h3-nome{animation:none}}
+/* hero (foto de estudio): o nome fica ATRAS da cabeca, como na v5a; a camada p-figura (so a cabeca, com alfa) cobre o nome */
+.hero2 .palco.p-nova{--coroa:.1191;--r:1.2387;--W:150vw}
+.hero2 .p-nova picture{inset:auto;top:0;left:calc(var(--W) * .185);width:100%;height:100%}
+@media(min-width:860px){.hero2 .palco.p-nova{--W:108svh}}
+.hero2 .p-nova .p-fundo img{-webkit-mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 68%,transparent 97%),linear-gradient(to right,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 68%,transparent 97%),linear-gradient(to right,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+.hero2 .p-nova .p-figura img{-webkit-mask-image:none;mask-image:none}
+.hero2 .p-nova::after{display:none}
+.h3-prova{display:inline-block;margin-top:6px;font-weight:500;letter-spacing:.14em;color:var(--tinta-2)}
 
 /* v6k Opiniones. Ideia: Magic UI Marquee e Aceternity testimonial-section; reescrito em CSS/JS puro */
 .opinan{--mq-gap:16px;overflow:hidden}
@@ -740,9 +738,12 @@ html[data-v=D].mostra.tx-ve .barra{opacity:0;visibility:hidden}
 </div>
 </header>
 <main id="contenido">
-<section class="tela hero2 hero3" data-tema="preto" aria-labelledby="titulo">
-<h1 class="h3-nome" id="titulo">Juliana Oliveira<span class="vh">, peluquera brasileña en Alicante</span></h1>
-<picture class="h3-foto"><source media="(min-width: 860px)" type="image/avif" srcset="img/hero-paisagem-960.avif 960w, img/hero-paisagem-1440.avif 1440w, img/hero-paisagem-1920.avif 1920w" sizes="100vw"><source media="(min-width: 860px)" type="image/webp" srcset="img/hero-paisagem-960.webp 960w, img/hero-paisagem-1440.webp 1440w, img/hero-paisagem-1920.webp 1920w" sizes="100vw"><source type="image/avif" srcset="img/hero-retrato-480.avif 480w, img/hero-retrato-720.avif 720w, img/hero-retrato-900.avif 900w" sizes="100vw"><img src="img/hero-retrato-720.webp" srcset="img/hero-retrato-480.webp 480w, img/hero-retrato-720.webp 720w, img/hero-retrato-900.webp 900w" sizes="100vw" width="1240" height="1536" alt="Juliana Oliveira sonriendo, con una plancha de pelo en la mano" fetchpriority="high" loading="eager" decoding="async"></picture>
+<section class="tela hero2" data-tema="preto" aria-labelledby="titulo">
+<div class="palco p-nova">
+<picture class="p-fundo"><source type="image/avif" srcset="img/hero-retrato-480.avif 480w, img/hero-retrato-720.avif 720w, img/hero-retrato-900.avif 900w, img/hero-retrato-1240.avif 1240w" sizes="(min-width: 860px) 70svh, 120vw"><img src="img/hero-retrato-900.webp" srcset="img/hero-retrato-480.webp 480w, img/hero-retrato-720.webp 720w, img/hero-retrato-900.webp 900w, img/hero-retrato-1240.webp 1240w" sizes="(min-width: 860px) 70svh, 120vw" width="1240" height="1536" alt="Juliana Oliveira sonriendo, con una plancha de pelo en la mano" fetchpriority="high" loading="eager" decoding="async"></picture>
+<h1 class="p-nome" id="titulo"><span class="l">Juliana</span> <span class="l">Oliveira</span><span class="vh">, peluquera brasileña en Alicante</span></h1>
+<picture class="p-figura"><source type="image/avif" srcset="img/hero-figura-480.avif 480w, img/hero-figura-720.avif 720w, img/hero-figura-900.avif 900w, img/hero-figura-1240.avif 1240w" sizes="(min-width: 860px) 70svh, 120vw"><img src="img/hero-figura-900.webp" srcset="img/hero-figura-480.webp 480w, img/hero-figura-720.webp 720w, img/hero-figura-900.webp 900w, img/hero-figura-1240.webp 1240w" sizes="(min-width: 860px) 70svh, 120vw" width="1240" height="1536" alt="" fetchpriority="high" loading="eager" decoding="async"></picture>
+</div>
 <div class="tela-pe">
 <p class="tela-rot" aria-hidden="true">Peluquera brasileña en Alicante<br><span class="h3-prova">Más de 20 años de oficio</span></p>
 <div class="fio" aria-hidden="true"></div>
