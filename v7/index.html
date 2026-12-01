@@ -405,14 +405,14 @@ footer .copia{margin-top:14px}
 
 /* hero novo: foto de estudio em tela cheia, nome e botoes empilhados sobre o peito dela */
 .hero3{background:#15100D}
-.hero3 .h3-foto{position:absolute;inset:0 0 auto 0;z-index:0}
-.hero3 .h3-foto img{width:100%;height:auto;display:block;-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent);mask-image:linear-gradient(180deg,#000 78%,transparent)}
+.hero3 .h3-foto{position:absolute;inset:62px 0 auto 0;z-index:0}
+.hero3 .h3-foto img{width:100%;height:auto;display:block;-webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 78%,transparent);mask-image:linear-gradient(180deg,transparent,#000 12%,#000 78%,transparent)}
 .hero3::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(21,16,13,0) 38%,rgba(21,16,13,.55) 62%,rgba(21,16,13,.94) 100%)}
 .hero3 .tela-pe{z-index:3;background:none;padding:0 20px 28px;gap:12px}
-.hero3 .h3-prova{display:inline-block;margin-top:6px;font-weight:500;letter-spacing:.14em;color:var(--tinta-2)}.hero3 .h3-nome{margin:0;font-family:"Gloock",Georgia,serif;font-weight:400;font-size:clamp(3.2rem,15vw,5.5rem);line-height:.95;letter-spacing:0;text-align:center;color:var(--tinta);text-wrap:balance}
+.hero3 .h3-prova{display:inline-block;margin-top:6px;font-weight:500;letter-spacing:.14em;color:var(--tinta-2)}.hero3 .h3-nome{position:absolute;z-index:3;left:0;right:0;top:calc(var(--topo,56px) + 14px);margin:0;padding:0 16px;font-family:"Gloock",Georgia,serif;font-weight:400;font-size:clamp(2.3rem,11.4vw,4.6rem);line-height:1;letter-spacing:0;text-align:center;color:var(--tinta);white-space:nowrap;animation:pe-entra .8s .2s both}
 .hero3 .h3-nome .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media(min-width:860px){.hero3 .h3-foto{inset:0}.hero3 .h3-foto img{height:100%;object-fit:cover;object-position:50% 20%;-webkit-mask-image:none;mask-image:none}.hero3 .h3-nome{font-size:clamp(4rem,7.4vw,7.5rem)}.hero3 .tela-pe{padding-bottom:44px}}
-@media(prefers-reduced-motion:reduce){.hero3 .tela-pe>*{animation:none}}
+@media(min-width:860px){.hero3 .h3-foto{inset:0}.hero3 .h3-foto img{height:100%;object-fit:cover;object-position:50% 20%;-webkit-mask-image:none;mask-image:none}.hero3 .h3-nome{font-size:clamp(3.4rem,6.2vw,6.4rem);top:calc(var(--topo,56px) + 18px)}.hero3 .tela-pe{padding-bottom:44px}}
+@media(prefers-reduced-motion:reduce){.hero3 .tela-pe>*,.hero3 .h3-nome{animation:none}}
 
 /* v6k Opiniones. Ideia: Magic UI Marquee e Aceternity testimonial-section; reescrito em CSS/JS puro */
 .opinan{--mq-gap:16px;overflow:hidden}
@@ -741,9 +741,9 @@ html[data-v=D].mostra.tx-ve .barra{opacity:0;visibility:hidden}
 </header>
 <main id="contenido">
 <section class="tela hero2 hero3" data-tema="preto" aria-labelledby="titulo">
+<h1 class="h3-nome" id="titulo">Juliana Oliveira<span class="vh">, peluquera brasileña en Alicante</span></h1>
 <picture class="h3-foto"><source media="(min-width: 860px)" type="image/avif" srcset="img/hero-paisagem-960.avif 960w, img/hero-paisagem-1440.avif 1440w, img/hero-paisagem-1920.avif 1920w" sizes="100vw"><source media="(min-width: 860px)" type="image/webp" srcset="img/hero-paisagem-960.webp 960w, img/hero-paisagem-1440.webp 1440w, img/hero-paisagem-1920.webp 1920w" sizes="100vw"><source type="image/avif" srcset="img/hero-retrato-480.avif 480w, img/hero-retrato-720.avif 720w, img/hero-retrato-900.avif 900w" sizes="100vw"><img src="img/hero-retrato-720.webp" srcset="img/hero-retrato-480.webp 480w, img/hero-retrato-720.webp 720w, img/hero-retrato-900.webp 900w" sizes="100vw" width="1240" height="1536" alt="Juliana Oliveira sonriendo, con una plancha de pelo en la mano" fetchpriority="high" loading="eager" decoding="async"></picture>
 <div class="tela-pe">
-<h1 class="h3-nome" id="titulo">Juliana Oliveira<span class="vh">, peluquera brasileña en Alicante</span></h1>
 <p class="tela-rot" aria-hidden="true">Peluquera brasileña en Alicante<br><span class="h3-prova">Más de 20 años de oficio</span></p>
 <div class="fio" aria-hidden="true"></div>
 <div class="acoes"><a class="btn so-d" href="https://wa.me/5512974063847?text=Hola%20Juliana%2C%20quiero%20pedir%20cita." target="_blank" rel="noopener">Pide cita por WhatsApp</a><a class="btn btn-o" href="#servicios">Ver servicios</a></div>
