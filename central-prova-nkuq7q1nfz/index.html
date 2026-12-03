@@ -148,6 +148,7 @@
   .lista li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:15px;color:var(--ameixa)}
   .lista li::before{content:"";width:7px;height:7px;margin:8px 0 0 6px;background:var(--ouro);transform:rotate(45deg)}
   .lista li span{color:var(--suave)}
+  .lista a.ver{display:inline-block;margin:4px 10px 0 0;font-size:13px;font-weight:600;color:var(--ameixa);text-decoration:underline;text-decoration-color:var(--ouro);text-underline-offset:3px;padding:6px 0}
   .lista li i{font-style:normal;font-size:12px;letter-spacing:.06em;color:var(--ouro);white-space:nowrap}
 
   /* checklist do QR */
@@ -393,12 +394,12 @@
         </div>
         <div class="full">
           <ul class="lista">
-            <li><div><b>Mostra se o salão está aberto.</b> <span>O botão do WhatsApp e a página de erro dizem «abierto» ou «cerrado», sempre pela hora da Espanha. <i>03/12</i></span></div></li>
-            <li><div><b>Cada serviço leva ao seu WhatsApp.</b> <span>A cliente toca no serviço e a mensagem já sai escrita, dizendo o que ela quer. <i>03/12</i></span></div></li>
-            <li><div><b>Tem o mapa do site para o Google.</b> <span>Um índice das páginas e os dados do salão ficam prontos para o Google ler. <i>03/12</i></span></div></li>
-            <li><div><b>Abre rápido no celular.</b> <span>Nota 98 de 100 no teste de velocidade do Google. <i>03/12</i></span></div></li>
-            <li><div><b>Preços iguais aos da carta.</b> <span>O site e a carta digital mostram os mesmos valores. <i>03/12</i></span></div></li>
-            <li><div><b>Página de erro e «Cómo llegar» feitas para você.</b> <span>Quem erra o endereço ou quer chegar ao salão encontra o caminho. <i>03/12</i></span></div></li>
+            <li><div><b>Mostra se o salão está aberto.</b> <span>O botão do WhatsApp e a página de erro dizem «abierto» ou «cerrado», sempre pela hora da Espanha. <i>03/12</i> <a class="ver" href="https://julianaoliveira.es/" target="_blank" rel="noopener">Ver no site</a></span></div></li>
+            <li><div><b>Cada serviço leva ao seu WhatsApp.</b> <span>A cliente toca no serviço e a mensagem já sai escrita, dizendo o que ela quer. <i>03/12</i> <a class="ver" href="https://julianaoliveira.es/#servicios" target="_blank" rel="noopener">Ver os serviços</a></span></div></li>
+            <li><div><b>Tem o mapa do site para o Google.</b> <span>Um índice das páginas e os dados do salão ficam prontos para o Google ler. <i>03/12</i> <a class="ver" href="https://julianaoliveira.es/sitemap.xml" target="_blank" rel="noopener">Ver o índice</a></span></div></li>
+            <li><div><b>Abre rápido no celular.</b> <span>Nota 98 de 100 no teste de velocidade do Google. <i>03/12</i> <a class="ver" href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fjulianaoliveira.es%2F" target="_blank" rel="noopener">Ver o teste</a></span></div></li>
+            <li><div><b>Preços iguais aos da carta.</b> <span>O site e a carta digital mostram os mesmos valores. <i>03/12</i> <a class="ver" href="https://julianaoliveira.es/carta/" target="_blank" rel="noopener">Ver a carta</a> <a class="ver" href="https://julianaoliveira.es/#servicios" target="_blank" rel="noopener">Ver no site</a></span></div></li>
+            <li><div><b>Página de erro e «Cómo llegar» feitas para você.</b> <span>Quem erra o endereço ou quer chegar ao salão encontra o caminho. <i>03/12</i> <a class="ver" href="https://julianaoliveira.es/pagina-que-nao-existe" target="_blank" rel="noopener">Ver a página de erro</a> <a class="ver" href="https://julianaoliveira.es/#donde" target="_blank" rel="noopener">Ver «Cómo llegar»</a></span></div></li>
           </ul>
         </div>
       </div>
