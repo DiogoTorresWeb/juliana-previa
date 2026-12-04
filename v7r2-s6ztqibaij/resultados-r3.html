@@ -1,0 +1,17 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Resultados: actual y r3</title><style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#15100D;color:#F3EBE1;font:500 15px/1.4 system-ui,sans-serif}
+header{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:10px 16px;background:#2E1426;border-bottom:1px solid #8A6A2F}
+header b{font-weight:700;color:#E9CF9C}header p{margin:0;flex:1 1 260px;font-size:.86rem;color:#CBC4BB}
+.tg{display:flex;gap:6px}.tg button{min-height:48px;padding:0 16px;border-radius:999px;border:1px solid #D9B77E;background:transparent;color:#F3EBE1;font:600 .9rem system-ui;cursor:pointer}
+.tg button[aria-pressed=true]{background:#D9B77E;color:#15100D}
+main{display:grid;gap:8px}@media(min-width:1100px){main.lado{grid-template-columns:1fr 1fr}}
+iframe{width:100%;height:calc(100svh - 70px);border:0;background:#15100D}iframe[hidden]{display:none}
+.rt{font:700 .7rem system-ui;letter-spacing:.16em;text-transform:uppercase;color:#D9B77E;padding:6px 16px 0;margin:0}
+</style></head><body>
+<header><b>Resultados · prueba r3</b><p>Actual: 7 fotos, las de al lado en blanco y negro. Propuesta: 21 fotos, todas en color. El resto de la página es igual.</p>
+<div class="tg" role="group" aria-label="Qué versión ver"><button type="button" data-v="r3" aria-pressed="true">Propuesta</button><button type="button" data-v="base" aria-pressed="false">Actual</button><button type="button" data-v="lado" aria-pressed="false">Lado a lado</button></div></header>
+<main><div><p class="rt">Propuesta r3</p><iframe id="r3" title="Propuesta r3" src="index.html#t-negra" loading="eager"></iframe></div><div hidden id="cb"><p class="rt">Actual</p><iframe id="base" title="Versión actual" src="base.html#t-negra"></iframe></div></main>
+<script>var bs=document.querySelectorAll('.tg button'),m=document.querySelector('main'),r=document.getElementById('r3').parentNode,b=document.getElementById('cb');
+bs.forEach(function(x){x.onclick=function(){bs.forEach(function(y){y.setAttribute('aria-pressed',y===x)});var v=x.dataset.v;r.hidden=v==='base';b.hidden=v==='r3';m.classList.toggle('lado',v==='lado')}})</script>
+<script src="votar.js" defer></script></body></html>
