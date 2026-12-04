@@ -203,20 +203,6 @@
   .ig-cell img{width:100%;height:100%;object-fit:cover;display:block}
   .ig-pin{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.6);color:#fff;font-size:9px;width:16px;height:16px;border-radius:50%;display:grid;place-items:center}
 
-  /* Minhas decisões · opinião da Juliana */
-  .dec-list{display:grid;gap:12px}
-  .dec-item{background:var(--creme);border:1px solid var(--ouro-fio);padding:14px;display:grid;gap:10px}
-  .dec-head{display:grid;gap:4px}
-  .dec-head b{font-size:15.5px;color:var(--ameixa)}
-  .dec-head span{font-size:14.5px;color:var(--suave);line-height:1.48}
-  .dec-opts{display:flex;flex-wrap:wrap;gap:8px}
-  .dec-bt{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--ouro-fio);background:#fff;color:var(--ameixa);font:600 13.5px/1 "Plus Jakarta Sans",sans-serif;cursor:pointer;transition:transform 140ms var(--ease-out),background-color 160ms ease,color 160ms ease;-webkit-tap-highlight-color:transparent}
-  .dec-bt:active{transform:scale(.97)}
-  .dec-bt[aria-pressed="true"][data-v="ok"]{background:var(--ameixa);border-color:var(--ameixa);color:var(--creme)}
-  .dec-bt[aria-pressed="true"][data-v="mudar"]{background:#6f5124;border-color:#6f5124;color:#fff}
-  .dec-obs{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--ouro-fio);border-radius:10px;background:#fff;color:var(--ameixa);font:400 14.5px/1.4 "Plus Jakarta Sans",sans-serif;resize:vertical}
-  .dec-resumo{background:#fff;border:1px solid var(--ouro-fio);border-radius:10px;padding:12px;font:400 13.5px/1.5 "Plus Jakarta Sans",sans-serif;color:var(--ameixa);white-space:pre-line}
-
   /* modal simples para abrir os destaques ou a abertura da marca */
   dialog.ju-modal{margin:auto;max-width:520px;width:calc(100% - 24px);border:1px solid var(--ouro);padding:6px;background:var(--papel);color:var(--ameixa)}
   dialog.ju-modal::backdrop{background:rgba(21,16,13,.75);backdrop-filter:blur(4px)}
@@ -308,7 +294,6 @@
         <li><a href="#qr">3 · Cartel do QR</a></li>
         <li><a href="#site">4 · Site</a></li>
         <li><a href="#instagram">5 · Marca &amp; Instagram</a></li>
-        <li><a href="#decisoes">O que eu escolhi · opinar</a></li>
       </ul>
     </nav>
   </header>
@@ -534,96 +519,6 @@
     </ol>
     </div>
 
-    <!-- O que eu escolhi · concorda ou quer mudar? -->
-    <h2 class="trilha-tit rv" id="decisoes">O que eu escolhi · sua opinião</h2>
-    <article class="cartao wide rv" aria-labelledby="t-decisoes">
-      <div class="cartao-in">
-        <div class="cab"><span class="eyebrow">Antes de publicar</span><span class="preparo"><span class="pulso" aria-hidden="true"></span>Para você conferir</span></div>
-        <h3 id="t-decisoes">Minhas decisões — me diz se concorda ou quer mudar algo</h3>
-        <p class="desc">Separei abaixo tudo o que eu já defini para a sua marca e para o seu Instagram. Veja ponto por ponto, marque se está bom assim ou se prefere ajustar algo, e depois copie sua resposta para me mandar no WhatsApp.</p>
-
-        <div class="dec-list" id="dec-list">
-          <div class="dec-item" data-id="1" data-tit="Cor ameixa + assinatura Alex Brush">
-            <div class="dec-head">
-              <b>1. Cor oficial e sua assinatura</b>
-              <span>Fundo ameixa da marca combinando com o seu site e a carta, sua assinatura escrita à mão com o losango dourado e o ícone «J» na aba do navegador.</span>
-            </div>
-            <div class="dec-opts">
-              <button class="dec-bt" type="button" data-v="ok" aria-pressed="true">Concordo</button>
-              <button class="dec-bt" type="button" data-v="mudar" aria-pressed="false">Quero ajustar</button>
-            </div>
-            <input class="dec-obs" type="text" hidden placeholder="Escreva aqui o que você quer ajustar...">
-          </div>
-
-          <div class="dec-item" data-id="2" data-tit="Foto de perfil no Instagram">
-            <div class="dec-head">
-              <b>2. Sua foto de perfil no Instagram</b>
-              <span>Seu retrato recortado no mesmo fundo ameixa do site para dar unidade na hora em que alguém abre o seu perfil.</span>
-            </div>
-            <div class="dec-opts">
-              <button class="dec-bt" type="button" data-v="ok" aria-pressed="true">Concordo</button>
-              <button class="dec-bt" type="button" data-v="mudar" aria-pressed="false">Quero ajustar</button>
-            </div>
-            <input class="dec-obs" type="text" hidden placeholder="Prefere outra foto ou outro fundo? Me diz aqui...">
-          </div>
-
-          <div class="dec-item" data-id="3" data-tit="Ordem dos 6 destaques">
-            <div class="dec-head">
-              <b>3. Os 6 destaques e a ordem no topo</b>
-              <span>Resultados · Servicios · Reseñas · Dónde · Cita · Sobre mí (e o «Depilación» que existe hoje passa para dentro de Servicios, com capas no padrão da marca).</span>
-            </div>
-            <div class="dec-opts">
-              <button class="dec-bt" type="button" data-v="ok" aria-pressed="true">Concordo</button>
-              <button class="dec-bt" type="button" data-v="mudar" aria-pressed="false">Quero ajustar</button>
-            </div>
-            <input class="dec-obs" type="text" hidden placeholder="Quer mudar algum destaque ou a ordem?">
-          </div>
-
-          <div class="dec-item" data-id="4" data-tit="Links da bio (WhatsApp primeiro + Carta depois)">
-            <div class="dec-head">
-              <b>4. Link da bio no Instagram</b>
-              <span>Deixar o seu WhatsApp direto em 1º lugar (já chegando com «vi tu Instagram») e a sua carta de preços (julianaoliveira.es/carta/) em 2º lugar, sem usar encurtador externo.</span>
-            </div>
-            <div class="dec-opts">
-              <button class="dec-bt" type="button" data-v="ok" aria-pressed="true">Concordo</button>
-              <button class="dec-bt" type="button" data-v="mudar" aria-pressed="false">Quero ajustar</button>
-            </div>
-            <input class="dec-obs" type="text" hidden placeholder="Prefere mandar direto para o site, só WhatsApp ou assim mesmo?">
-          </div>
-
-          <div class="dec-item" data-id="5" data-tit="Bio, atendimento e dias que o salão fecha">
-            <div class="dec-head">
-              <b>5. Texto da bio + 2 confirmações suas</b>
-              <span>Deixei «Peluquera brasileña en Alicante», seus serviços principais e o endereço. <strong>Confirme para mim:</strong> você atende uma cliente por vez (para eu decidir se coloco isso na bio) e tem alguma data de férias ou feriado que você fecha para eu já atualizar no site?</span>
-            </div>
-            <div class="dec-opts">
-              <button class="dec-bt" type="button" data-v="ok" aria-pressed="true">Concordo</button>
-              <button class="dec-bt" type="button" data-v="mudar" aria-pressed="false">Responder / ajustar</button>
-            </div>
-            <input class="dec-obs" type="text" hidden placeholder="Ex.: atendo 1 por vez sim / fecho nos dias...">
-          </div>
-
-          <div class="dec-item" data-id="6" data-tit="Posts fixados e ritmo de 1 a 2 por semana">
-            <div class="dec-head">
-              <b>6. Posts fixados no topo e ritmo semanal</b>
-              <span>Fixar 2 posts no topo («Hola, soy Juliana» e «Qué pedir en tu primera cita») e manter ritmo leve de 1 a 2 posts por semana com trabalhos reais do salão.</span>
-            </div>
-            <div class="dec-opts">
-              <button class="dec-bt" type="button" data-v="ok" aria-pressed="true">Concordo</button>
-              <button class="dec-bt" type="button" data-v="mudar" aria-pressed="false">Quero ajustar</button>
-            </div>
-            <input class="dec-obs" type="text" hidden placeholder="Quer sugerir algum outro tema de post?">
-          </div>
-        </div>
-
-        <div class="dec-resumo" id="dec-resumo" aria-live="polite"></div>
-        <div class="acoes um">
-          <button class="b" type="button" id="dec-copiar"><span id="dec-copiar-rot">Copiar minha resposta para o WhatsApp</span><span class="ic"><svg aria-hidden="true"><use href="#copia"/></svg></span></button>
-        </div>
-        <div class="msg-box"><p class="copiar-msg" id="dec-msg" role="status" aria-live="polite"></p></div>
-      </div>
-    </article>
-
     <!-- O que o site faz por você -->
     <h2 class="trilha-tit rv">O que o site faz por você</h2>
     <article class="cartao wide rv" aria-labelledby="t-faz">
@@ -788,56 +683,6 @@
     jBody.innerHTML = '<div class="m-logo-box m-play" id="jm-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080"><rect width="1080" height="1080" fill="#2E1426"/><rect x="24" y="24" width="1032" height="1032" fill="none" stroke="#D9B77E" stroke-opacity="0.35" stroke-width="2"/><g transform="translate(125.4,572) scale(1.2488)"><text class="m-wipe" x="0" y="0" font-family="AlexBrush,Georgia,serif" font-size="306" fill="#EFE6D8">J</text><text class="m-wipe" x="214" y="0" font-family="AlexBrush,Georgia,serif" font-size="170" fill="#EFE6D8">uliana</text><path class="m-t" pathLength="1" d="M38 48 C201 85 431 56 617 -8" fill="none" stroke="#EFE6D8" stroke-width="6.0" stroke-linecap="round"/><path class="m-dot" d="M634 -44 L652 -25 L634 -7 L615 -25 Z" fill="#D9B77E"/></g><g class="m-up"><text x="540" y="738" text-anchor="middle" font-family="Gloock,Georgia,serif" font-size="45" letter-spacing="15" fill="#EFE6D8">OLIVEIRA</text><text x="540" y="810" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="600" font-size="22" letter-spacing="8" fill="#D9B77E">PELUQUERA · ALICANTE</text></g></svg></div>';
     modal.showModal();
   });
-
-  /* Bloco de decisões · monta resposta pronta para Juliana copiar e enviar */
-  var decList = document.getElementById('dec-list'), decResumo = document.getElementById('dec-resumo'), decBtn = document.getElementById('dec-copiar'), decRot = document.getElementById('dec-copiar-rot'), decMsg = document.getElementById('dec-msg');
-  function montaResumo(){
-    if (!decList || !decResumo) return '';
-    var linhas = ['Oi Diogo, vi a Central e como vai ficar o Instagram:'];
-    [].slice.call(decList.querySelectorAll('.dec-item')).forEach(function(item){
-      var id = item.dataset.id, tit = item.dataset.tit;
-      var mudarBtn = item.querySelector('.dec-bt[data-v="mudar"]');
-      var obs = item.querySelector('.dec-obs').value.trim();
-      var querMudar = mudarBtn && mudarBtn.getAttribute('aria-pressed') === 'true';
-      if (querMudar) {
-        linhas.push(id + '. ' + tit + ': QUERO AJUSTAR' + (obs ? ' (' + obs + ')' : ''));
-      } else {
-        linhas.push(id + '. ' + tit + ': CONCORDO');
-      }
-    });
-    var txt = linhas.join('\n');
-    decResumo.textContent = txt;
-    return txt;
-  }
-  if (decList) {
-    decList.addEventListener('click', function(e){
-      var bt = e.target.closest('.dec-bt');
-      if (!bt) return;
-      var item = bt.closest('.dec-item'), v = bt.dataset.v, obsEl = item.querySelector('.dec-obs');
-      item.querySelectorAll('.dec-bt').forEach(function(b){ b.setAttribute('aria-pressed', String(b === bt)); });
-      obsEl.hidden = (v !== 'mudar');
-      if (v === 'mudar') obsEl.focus();
-      montaResumo();
-    });
-    decList.addEventListener('input', montaResumo);
-    montaResumo();
-  }
-  if (decBtn) {
-    function avisou(m){ decRot.textContent = 'Resposta copiada'; decMsg.textContent = m; setTimeout(function(){ decRot.textContent = 'Copiar minha resposta para o WhatsApp'; }, 2400); }
-    decBtn.addEventListener('click', function(){
-      var txt = montaResumo();
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(txt).then(function(){ avisou('Pronto: agora é só colar no meu WhatsApp.'); }, function(){
-          decMsg.innerHTML = ''; var p = document.createElement('span'); p.textContent = 'Selecione o quadro acima ou abaixo para copiar:';
-          var ta = document.createElement('textarea'); ta.className = 'copiar-campo'; ta.readOnly = true; ta.value = txt; ta.style.minHeight = '110px';
-          decMsg.appendChild(p); decMsg.appendChild(ta); ta.focus(); ta.select();
-        });
-      } else {
-        decMsg.innerHTML = ''; var ta = document.createElement('textarea'); ta.className = 'copiar-campo'; ta.readOnly = true; ta.value = txt; ta.style.minHeight = '110px';
-        decMsg.appendChild(ta); ta.focus(); ta.select();
-      }
-    });
-  }
 })();
 </script>
 </body>
