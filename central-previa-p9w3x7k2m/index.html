@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F4EEE8">
+<title>Central da Juliana</title>
+<link rel="icon" href="pacote-final-aprovado/favicon-alex-brush/favicon.ico">
+<link rel="apple-touch-icon" href="pacote-final-aprovado/favicon-alex-brush/apple-touch-icon.png">
+<style>
+  @font-face{font-family:"Gloock";font-weight:400;font-display:swap;src:url(fonts/gloock-400.woff2) format("woff2")}
+  @font-face{font-family:"Plus Jakarta Sans";font-weight:300 800;font-display:swap;src:url(fonts/plus-jakarta-sans.woff2) format("woff2")}
+  @font-face{font-family:"AlexBrush";font-weight:400;font-display:swap;src:url(fonts/AlexBrush-Regular.ttf) format("truetype")}
+
+  :root{
+    --creme:#F4EEE8; --creme-2:#EDE4D9; --papel:#FBF8F4;
+    --ameixa:#2E1426; --ameixa-2:#4a2a40;
+    --ouro:#B8925A; --ouro-claro:#D9B77E; --ouro-fio:rgba(184,146,90,.55); --ouro-texto:#6f5124;
+    --suave:#62505c;
+    --ease-out:cubic-bezier(.23,1,.32,1);
+    --rail:44px;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0}
+  html{color-scheme:light;-webkit-text-size-adjust:100%;overflow-x:clip}
+  body{background:var(--creme);color:var(--ameixa);
+       font:400 16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;
+       padding-top:max(20px,env(safe-area-inset-top));
+       padding-bottom:max(48px,env(safe-area-inset-bottom));
+       padding-left:max(14px,env(safe-area-inset-left));
+       padding-right:max(14px,env(safe-area-inset-right));
+       overflow-x:clip}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.05;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .18 0 0 0 0 .08 0 0 0 0 .15 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .w{position:relative;z-index:2;max-width:880px;margin:0 auto;min-width:0}
+  .cartao,.cartao-in,.col,.ig-wrap{min-width:0}
+  a{color:inherit}
+  button{font-family:inherit}
+  :focus-visible{outline:2px solid var(--ameixa);outline-offset:3px;border-radius:6px}
+
+  /* topo */
+  .topo{position:relative;padding:34px 20px 28px;text-align:center;border:1px solid var(--ouro)}
+  .topo::after{content:"";position:absolute;inset:5px;border:1px solid var(--ouro-fio);pointer-events:none}
+  .mono{display:block;margin:0 auto 14px;width:34px;height:46px}
+  .selo{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--ouro-texto);font-weight:600}
+  h1{font:400 clamp(40px,12vw,64px)/1 "Gloock",Georgia,serif;margin:12px 0 4px;letter-spacing:-.01em}
+  .losango{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto 16px;max-width:220px}
+  .losango::before,.losango::after{content:"";flex:1;height:1px;background:var(--ouro)}
+  .losango i{width:7px;height:7px;background:var(--ouro);transform:rotate(45deg)}
+  .intro{max-width:42ch;margin:0 auto;color:var(--suave);font-size:15.5px;text-wrap:pretty}
+
+  .progresso{margin:24px auto 0;max-width:340px}
+  .progresso-rot{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;color:var(--suave)}
+  .progresso-rot b{font:400 22px/1 "Gloock",Georgia,serif;color:var(--ameixa)}
+  .seg{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
+  .seg span{height:6px;border-radius:3px;background:var(--creme-2);box-shadow:inset 0 0 0 1px var(--ouro-fio);overflow:hidden}
+  .seg span::before{content:"";display:block;height:100%;background:var(--ameixa)}
+  .seg span.prep::before{background:transparent}
+
+  .atalhos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px;padding:0;list-style:none}
+  .atalhos a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--ouro-fio);
+    background:var(--papel);text-decoration:none;font-size:13.5px;font-weight:600;transition:transform 160ms var(--ease-out)}
+  .atalhos a:active{transform:scale(.97)}
+
+  /* trilha */
+  .trilha-tit{font-family:"Plus Jakarta Sans",sans-serif;line-height:1.4;display:flex;align-items:center;gap:12px;margin:44px 0 18px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--ouro-texto);font-weight:600}
+  .trilha-tit::after{content:"";flex:1;height:1px;background:var(--ouro-fio)}
+  .trilha{position:relative;list-style:none;padding:0;display:flex;flex-direction:column;gap:22px}
+  .trilha-box{position:relative}
+  .trilha-box .linha{position:absolute;left:calc(var(--rail)/2 - 1px);top:22px;bottom:22px;width:2px;background:var(--ouro-fio);border-radius:1px;overflow:hidden}
+  .trilha-box .linha i{position:absolute;inset:0;background:var(--ameixa);transform-origin:top;transform:scaleY(1)}
+  .etapa{position:relative;display:grid;grid-template-columns:var(--rail) minmax(0,1fr);gap:12px;scroll-margin-top:16px}
+  .no{position:relative;z-index:1;width:var(--rail);height:var(--rail);border-radius:50%;display:grid;place-items:center;
+      background:var(--creme);border:1px solid var(--ouro);color:var(--ameixa);font:400 19px/1 "Gloock",Georgia,serif}
+  .no::before{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--ameixa);transform:scale(1);opacity:1;
+      transition:transform 450ms var(--ease-out),opacity 300ms var(--ease-out)}
+  .no span{position:relative;color:var(--creme);transition:color 300ms var(--ease-out)}
+  .js .etapa:not(.lit) .no::before{transform:scale(.4);opacity:0}
+  .js .etapa:not(.lit) .no span{color:var(--ameixa)}
+
+  .cartao{position:relative;background:var(--papel);border:1px solid var(--ouro-fio);padding:6px}
+  .cartao-in{position:relative;border:1px solid rgba(184,146,90,.28);padding:20px 18px 20px;display:grid;gap:14px}
+  .cab{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--ouro-texto);font-weight:700}
+  .pronto{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 4px;border-radius:999px;border:1px solid var(--ouro-fio);background:var(--creme);
+          font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--ameixa)}
+  .pronto svg{width:18px;height:18px;flex:none}
+  .cartao h3{font:400 clamp(25px,7vw,32px)/1.08 "Gloock",Georgia,serif;text-wrap:balance}
+  .desc{color:var(--suave);font-size:15.5px;text-wrap:pretty}
+  .desc strong{color:var(--ameixa);font-weight:600}
+
+  .col{display:contents}
+  .col > *{order:0}
+  .col > .url,.col > .acoes{order:2}
+  .palco{order:1}
+  .cartao-in > .full{order:3}
+  .palco{position:relative;height:272px;background:var(--creme-2);overflow:hidden;display:flex;justify-content:center;align-items:flex-start;padding-top:22px;
+         box-shadow:inset 0 0 0 1px rgba(184,146,90,.25)}
+  .palco::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(to bottom,rgba(237,228,217,0),var(--creme-2));pointer-events:none}
+  .folha{width:min(206px,60%);height:auto;display:block;background:#fff;
+         box-shadow:0 1px 2px rgba(46,20,38,.08),0 14px 30px -12px rgba(46,20,38,.28);transition:transform 450ms var(--ease-out)}
+  .tel{width:min(184px,56%);padding:7px;border-radius:30px;background:var(--ameixa);
+       box-shadow:0 18px 34px -14px rgba(46,20,38,.45);transition:transform 450ms var(--ease-out)}
+  .tel img{display:block;width:100%;height:auto;border-radius:23px}
+  .palco .par{display:flex;gap:12px;align-items:flex-start;justify-content:center;width:100%;padding:0 12px}
+  .palco .par .folha{width:54%;max-width:190px}
+  .palco .par .folha.mini{width:36%;max-width:128px;margin-top:70px}
+  .legenda{position:absolute;left:12px;bottom:10px;z-index:1;font-size:11.5px;font-weight:600;color:var(--suave);letter-spacing:.02em}
+  .url{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;word-break:break-all}
+  .url::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--ouro)}
+
+  /* botões */
+  .acoes{display:grid;gap:10px}
+  .b{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:6px 7px 6px 22px;border-radius:999px;
+     background:var(--ameixa);color:var(--creme);text-decoration:none;font:600 15.5px/1.2 "Plus Jakarta Sans",sans-serif;border:1px solid var(--ameixa);
+     cursor:pointer;transition:transform 160ms var(--ease-out),background-color 200ms ease;-webkit-tap-highlight-color:transparent;width:100%;text-align:left}
+  .b small{display:block;font-size:12px;font-weight:500;opacity:.78;margin-top:2px}
+  .b .ic{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(244,238,232,.14);transition:transform 250ms var(--ease-out)}
+  .b .ic svg{width:18px;height:18px}
+  .b.o{background:transparent;color:var(--ameixa);border-color:rgba(46,20,38,.55)}
+  .b.o .ic{background:rgba(46,20,38,.07)}
+  .b:active{transform:scale(.97)}
+  @media (hover:hover) and (pointer:fine){
+    .b:hover{background:var(--ameixa-2)}
+    .b.o:hover{background:rgba(46,20,38,.05)}
+    .b:hover .ic{transform:translate(2px,-1px) scale(1.05)}
+    .b.baixar:hover .ic{transform:translateY(2px) scale(1.05)}
+    .cartao:hover .folha,.cartao:hover .tel{transform:translateY(-6px)}
+    .atalhos a:hover{background:#fff}
+  }
+  .copiar-msg{font-size:13px;color:var(--suave);display:grid;gap:8px}
+  .msg-box:has(.copiar-msg:empty){margin-top:-14px}
+  .copiar-campo{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--ouro-fio);background:#fff;font:500 15px "Plus Jakarta Sans",sans-serif;color:var(--ameixa);border-radius:10px}
+
+  /* acordeão */
+  .acc{border-top:1px solid var(--ouro-fio)}
+  .acc + .acc{border-top-color:rgba(184,146,90,.3)}
+  .acc-bt{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;padding:6px 0;background:none;border:0;
+          font:600 15.5px/1.3 "Plus Jakarta Sans",sans-serif;color:var(--ameixa);cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent}
+  .acc-bt .chev{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--ouro-fio);transition:transform 250ms var(--ease-out)}
+  .acc-bt[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  .acc-pn{padding:2px 0 16px;opacity:1;transform:none;transition:opacity 260ms var(--ease-out),transform 300ms var(--ease-out)}
+  .js .acc-pn.fechando,.js .acc-pn.abrindo{opacity:0;transform:translateY(-6px)}
+  .lista{list-style:none;padding:0;display:grid;gap:12px}
+  .lista li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:15px;color:var(--ameixa)}
+  .lista li::before{content:"";width:7px;height:7px;margin:8px 0 0 6px;background:var(--ouro);transform:rotate(45deg)}
+  .lista li span{color:var(--suave)}
+  .lista a.ver{display:inline-block;margin:4px 10px 0 0;font-size:13px;font-weight:600;color:var(--ameixa);text-decoration:underline;text-decoration-color:var(--ouro);text-underline-offset:3px;padding:6px 0}
+  .lista li i{font-style:normal;font-size:12px;letter-spacing:.06em;color:var(--ouro);white-space:nowrap}
+
+  /* checklist do QR */
+  .teste{background:var(--creme);border:1px solid var(--ouro-fio);padding:16px 14px 12px}
+  .teste-cab{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+  .teste h4{font:400 20px/1.15 "Gloock",Georgia,serif}
+  .teste-cont{font-size:13px;font-weight:700;color:var(--suave);white-space:nowrap}
+  .teste p{font-size:14px;color:var(--suave);margin:6px 0 8px}
+  .chk{list-style:none;padding:0;display:grid}
+  .chk label{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 2px;cursor:pointer;font-size:15px;-webkit-tap-highlight-color:transparent}
+  .chk li + li label{border-top:1px solid rgba(184,146,90,.25)}
+  .chk input{position:absolute;opacity:0;width:1px;height:1px}
+  .caixa{flex:none;width:26px;height:26px;border-radius:7px;border:1.5px solid var(--ameixa);display:grid;place-items:center;background:#fff;transition:transform 160ms var(--ease-out),background-color 200ms ease}
+  .caixa svg{width:16px;height:16px;opacity:0;transform:scale(.6);transition:opacity 200ms var(--ease-out),transform 250ms var(--ease-out)}
+  .chk input:checked + .caixa{background:var(--ameixa)}
+  .chk input:checked + .caixa svg{opacity:1;transform:scale(1)}
+  .chk input:checked ~ .txt{color:var(--suave)}
+  .teste-fim{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;margin-top:4px}
+  .ok{font-size:14px;font-weight:600;color:var(--ameixa);opacity:0;transform:translateY(4px);transition:opacity 300ms var(--ease-out),transform 300ms var(--ease-out)}
+  .teste.completo .ok{opacity:1;transform:none}
+  .limpar{min-height:44px;padding:0 4px;background:none;border:0;font:600 13px "Plus Jakarta Sans",sans-serif;color:var(--suave);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+  /* Etapa 5 · Sua marca e seu Instagram (consolidado para a Juliana) */
+  .brand-showcase{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px}
+  .brand-piece{background:var(--creme);border:1px solid var(--ouro-fio);padding:10px;display:grid;gap:6px;text-align:center;justify-items:center}
+  .brand-piece img{width:88px;height:88px;object-fit:contain;border-radius:10px;background:#2E1426}
+  .brand-piece.light img{background:#FBF8F4;border:1px solid rgba(184,146,90,.3)}
+  .brand-piece b{font-size:13px}
+  .brand-piece small{font-size:11.5px;color:var(--suave)}
+
+  .ig-wrap{display:grid;gap:18px;align-items:start}
+  @media (min-width:720px){
+    .ig-wrap{grid-template-columns:330px minmax(0,1fr)}
+  }
+  .ig-phone{width:100%;max-width:330px;margin:0 auto;border:8px solid #1f1a22;border-radius:36px;background:#ffffff;color:#111111;
+    overflow:hidden;box-shadow:0 18px 40px -14px rgba(46,20,38,.38);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  .ig-top{display:flex;justify-content:space-between;padding:10px 14px 4px;font-size:11.5px;font-weight:700}
+  .ig-bar{display:flex;justify-content:space-between;align-items:center;padding:4px 14px 8px;font-weight:700;font-size:14.5px}
+  .ig-head{display:flex;align-items:center;gap:14px;padding:4px 14px 8px}
+  .ig-av{flex:none;width:72px;height:72px;border-radius:50%;padding:2.5px;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+  .ig-av img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2.5px solid #fff;display:block;background:#2E1426}
+  .ig-stats{display:grid;grid-template-columns:repeat(3,1fr);flex:1;text-align:center;font-size:11.5px}
+  .ig-stats b{display:block;font-size:14.5px}
+  .ig-bio{padding:0 14px 8px;font-size:12px;line-height:1.4}
+  .ig-bio b{display:block;font-size:12.5px}
+  .ig-bio .cat{color:#737373;font-size:11.5px;margin-bottom:2px}
+  .ig-bio a{color:#00376b;font-weight:600;text-decoration:none}
+  .ig-hls{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding:6px 10px 12px}
+  .ig-hl{background:none;border:0;padding:0;display:grid;justify-items:center;gap:3px;cursor:pointer;min-width:0}
+  .ig-hl-c{width:44px;height:44px;border-radius:50%;padding:2px;border:1.5px solid #dbdbdb;overflow:hidden}
+  .ig-hl-c img{width:40px;height:auto;margin-top:-15px;border-radius:50%;display:block}
+  .ig-hl span{font-size:9.5px;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;border-top:1px solid #dbdbdb}
+  .ig-cell{position:relative;aspect-ratio:3/4;background:#15100D;overflow:hidden}
+  .ig-cell img{width:100%;height:100%;object-fit:cover;display:block}
+  .ig-pin{position:absolute;top:4px;right:4px;background:rgba(0,0,0,.6);color:#fff;font-size:9px;width:16px;height:16px;border-radius:50%;display:grid;place-items:center}
+
+  /* Minhas decisões · opinião da Juliana */
+  .dec-list{display:grid;gap:12px}
+  .dec-item{background:var(--creme);border:1px solid var(--ouro-fio);padding:14px;display:grid;gap:10px}
+  .dec-head{display:grid;gap:4px}
+  .dec-head b{font-size:15.5px;color:var(--ameixa)}
+  .dec-head span{font-size:14.5px;color:var(--suave);line-height:1.48}
+  .dec-opts{display:flex;flex-wrap:wrap;gap:8px}
+  .dec-bt{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--ouro-fio);background:#fff;color:var(--ameixa);font:600 13.5px/1 "Plus Jakarta Sans",sans-serif;cursor:pointer;transition:transform 140ms var(--ease-out),background-color 160ms ease,color 160ms ease;-webkit-tap-highlight-color:transparent}
+  .dec-bt:active{transform:scale(.97)}
+  .dec-bt[aria-pressed="true"][data-v="ok"]{background:var(--ameixa);border-color:var(--ameixa);color:var(--creme)}
+  .dec-bt[aria-pressed="true"][data-v="mudar"]{background:#6f5124;border-color:#6f5124;color:#fff}
+  .dec-obs{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--ouro-fio);border-radius:10px;background:#fff;color:var(--ameixa);font:400 14.5px/1.4 "Plus Jakarta Sans",sans-serif;resize:vertical}
+  .dec-resumo{background:#fff;border:1px solid var(--ouro-fio);border-radius:10px;padding:12px;font:400 13.5px/1.5 "Plus Jakarta Sans",sans-serif;color:var(--ameixa);white-space:pre-line}
+
+  /* modal simples para abrir os destaques ou a abertura da marca */
+  dialog.ju-modal{margin:auto;max-width:520px;width:calc(100% - 24px);border:1px solid var(--ouro);padding:6px;background:var(--papel);color:var(--ameixa)}
+  dialog.ju-modal::backdrop{background:rgba(21,16,13,.75);backdrop-filter:blur(4px)}
+  .ju-modal-in{border:1px solid rgba(184,146,90,.35);padding:16px;display:grid;gap:14px;text-align:center}
+  .ju-modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .ju-modal-close{min-width:44px;min-height:44px;border-radius:50%;border:1px solid var(--ouro-fio);background:var(--creme);color:var(--ameixa);font-size:20px;cursor:pointer}
+  .m-logo-box{width:min(100%,300px);aspect-ratio:1;margin:0 auto;border-radius:12px;overflow:hidden}
+  .m-logo-box svg{width:100%;height:100%;display:block}
+  .m-t{stroke-dasharray:1;stroke-dashoffset:1}
+  .m-play .m-t{animation:md .9s cubic-bezier(.22,1,.36,1) forwards}
+  .m-wipe{clip-path:inset(0 100% 0 0);opacity:.15}
+  .m-play .m-wipe{animation:mw .9s cubic-bezier(.22,1,.36,1) forwards}
+  .m-up{opacity:0}
+  .m-play .m-up{animation:mup .55s cubic-bezier(.22,1,.36,1) .72s forwards}
+  .m-dot{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.2)}
+  .m-play .m-dot{animation:mp .38s cubic-bezier(.34,1.56,.64,1) 1s forwards}
+  @keyframes md{to{stroke-dashoffset:0}}
+  @keyframes mw{to{clip-path:inset(0 0 0 0);opacity:1}}
+  @keyframes mup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @keyframes mp{to{opacity:1;transform:scale(1)}}
+
+  /* em preparo */
+  .prep-tit{margin-top:48px}
+  .etapa.prep .no{background:var(--creme);border-style:dashed}
+  .etapa.prep .no::before{display:none}
+  .etapa.prep .no span{color:var(--suave)}
+  .cartao.prep{background:transparent;border-style:dashed}
+  .cartao.prep .cartao-in{border-color:transparent}
+  .preparo{display:inline-flex;align-items:center;gap:8px;padding:4px 12px;border-radius:999px;background:var(--creme-2);font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--ameixa)}
+  .pulso{width:8px;height:8px;border-radius:50%;background:var(--ouro);animation:pulso 2.4s ease-in-out infinite}
+  @keyframes pulso{50%{opacity:.25}}
+
+  footer{margin-top:56px;text-align:center;font-size:13px;color:var(--suave);display:grid;justify-items:center;gap:10px}
+  footer .mono{width:26px;height:36px;margin:0}
+
+  .js .rv{opacity:0;transform:translateY(18px);transition:opacity 500ms var(--ease-out),transform 500ms var(--ease-out)}
+  .js .rv.in{opacity:1;transform:none}
+
+  @media (min-width:720px){
+    body{padding-top:48px}
+    :root{--rail:56px}
+    .no{font-size:23px}
+    .topo{padding:48px 40px 40px}
+    .cartao-in{grid-template-columns:minmax(0,1fr) 260px;column-gap:32px;padding:28px 28px 24px;align-items:start}
+    .col{display:grid;gap:14px;grid-column:1;grid-row:1}
+    .cartao-in > .palco{grid-column:2;grid-row:1;height:330px}
+    .cartao.prep .cartao-in,.cartao.wide .cartao-in{grid-template-columns:1fr}
+    .acoes{grid-template-columns:1fr 1fr;margin-top:6px}
+    .acoes.um{grid-template-columns:minmax(0,260px)}
+    .cartao-in > .full{grid-column:1 / -1}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition:none!important;animation:none!important}
+    .js .rv{opacity:1;transform:none}
+    .m-t{stroke-dashoffset:0!important}
+    .m-wipe,.m-up,.m-dot{opacity:1!important;clip-path:none!important;transform:none!important}
+  }
+  @media (prefers-reduced-motion:no-preference){ html{scroll-behavior:smooth} }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mono" viewBox="0 0 34 46"><path d="M2 45V17a15 15 0 0 1 30 0v28z" fill="none" stroke="#B8925A" stroke-width="1"/><text x="17" y="35" text-anchor="middle" font-family="Gloock,Georgia,serif" font-size="25" fill="#2E1426">J</text></symbol>
+  <symbol id="seta" viewBox="0 0 20 20"><path d="M6 14 14 6M7.5 6H14v6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="baixa" viewBox="0 0 20 20"><path d="M10 3.5v10M5.5 9.5 10 14l4.5-4.5M4.5 16.5h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="copia" viewBox="0 0 20 20"><rect x="7" y="7" width="9.5" height="9.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M13 4.5H5.5a1 1 0 0 0-1 1V13" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+  <symbol id="chev" viewBox="0 0 20 20"><path d="m6 8 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="certo" viewBox="0 0 20 20"><path d="m5 10.5 3.2 3.2L15 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="pronto" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#2E1426"/><path d="m5.2 9.3 2.5 2.5 5-5" fill="none" stroke="#F4EEE8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="w">
+  <header class="topo rv">
+    <svg class="mono" aria-hidden="true"><use href="#mono"/></svg>
+    <div class="selo">Peluquera en Alicante</div>
+    <h1>Olá, Juliana</h1>
+    <div class="losango" aria-hidden="true"><i></i></div>
+    <p class="intro">Juntei aqui tudo o que preparei para o seu salão, na ordem em que faz sentido usar. Cada etapa explica o que é, para que serve e já traz tudo pronto para você.</p>
+
+    <div class="progresso" role="group" aria-label="Andamento das entregas">
+      <div class="progresso-rot"><span><b>5</b> entregas prontas</span><span>1 em preparo</span></div>
+      <div class="seg" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span class="prep"></span></div>
+    </div>
+
+    <nav aria-label="Atalhos para as etapas">
+      <ul class="atalhos">
+        <li><a href="#cartaz">1 · Cartaz</a></li>
+        <li><a href="#carta">2 · Carta digital</a></li>
+        <li><a href="#qr">3 · Cartel do QR</a></li>
+        <li><a href="#site">4 · Site</a></li>
+        <li><a href="#instagram">5 · Marca &amp; Instagram</a></li>
+        <li><a href="#decisoes">O que eu escolhi · opinar</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h2 class="trilha-tit rv">Passo a passo · entregue</h2>
+
+    <div class="trilha-box" id="trilha">
+    <div class="linha" aria-hidden="true"><i id="linha"></i></div>
+    <ol class="trilha">
+
+      <!-- 1 · Cartaz -->
+      <li class="etapa lit" id="cartaz">
+        <div class="no" aria-hidden="true"><span>1</span></div>
+        <article class="cartao rv" aria-labelledby="t-cartaz">
+          <div class="cartao-in">
+            <div class="col">
+            <div class="cab"><span class="eyebrow">Etapa 1</span><span class="pronto"><svg aria-hidden="true"><use href="#pronto"/></svg>Pronto</span></div>
+            <h3 id="t-cartaz">Cartaz de preços para imprimir</h3>
+            <p class="desc">O cartaz da frente do salão, com todos os serviços. <strong>O A4</strong> serve para uma janela pequena; <strong>o A3</strong> é melhor para quem passa na calçada.</p>
+            <div class="acoes">
+              <a class="b baixar" href="arquivos/Cartaz-precios-A4.pdf" download><span>Baixar A4<small>PDF para imprimir</small></span><span class="ic"><svg aria-hidden="true"><use href="#baixa"/></svg></span></a>
+              <a class="b o baixar" href="arquivos/Cartaz-precios-A3.pdf" download><span>Baixar A3<small>PDF, tamanho maior</small></span><span class="ic"><svg aria-hidden="true"><use href="#baixa"/></svg></span></a>
+            </div>
+            </div>
+            <figure class="palco">
+              <img class="folha" src="img/cartaz.webp" width="600" height="849" loading="lazy" decoding="async" alt="Prévia do cartaz de preços.">
+            </figure>
+            <div class="acc full">
+              <button class="acc-bt" type="button" aria-expanded="false" aria-controls="pn-imp" id="bt-imp">Dicas de impressão<span class="chev"><svg width="18" height="18" aria-hidden="true"><use href="#chev"/></svg></span></button>
+              <div class="acc-pn" id="pn-imp" role="region" aria-labelledby="bt-imp" hidden>
+                <ul class="lista">
+                  <li><div>Tamanho real, <b>100%</b>. <span>Não use «ajustar à página».</span></div></li>
+                  <li><div><b>Sem margens.</b> <span>Assim a moldura dourada fica inteira.</span></div></li>
+                  <li><div><b>«Gráficos de fundo» ligados.</b> <span>Sem isso, o quadro escuro dos destaques sai em branco.</span></div></li>
+                  <li><div><b>Papel fosco.</b> <span>O papel com brilho reflete a luz da rua.</span></div></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+      </li>
+
+      <!-- 2 · Carta digital -->
+      <li class="etapa lit" id="carta">
+        <div class="no" aria-hidden="true"><span>2</span></div>
+        <article class="cartao rv" aria-labelledby="t-carta">
+          <div class="cartao-in">
+            <div class="col">
+            <div class="cab"><span class="eyebrow">Etapa 2</span><span class="pronto"><svg aria-hidden="true"><use href="#pronto"/></svg>Pronto</span></div>
+            <h3 id="t-carta">Sua carta digital</h3>
+            <p class="desc">É a carta de serviços e preços que as clientes abrem no celular. Funciona no site e pelo QR do cartel. <strong>Está no ar.</strong></p>
+            <p class="url">julianaoliveira.es/carta</p>
+            <div class="acoes">
+              <a class="b" href="https://julianaoliveira.es/carta/" target="_blank" rel="noopener">Abrir a carta<span class="ic"><svg aria-hidden="true"><use href="#seta"/></svg></span></a>
+              <button class="b o" type="button" id="copiar" data-link="https://julianaoliveira.es/carta/"><span id="copiar-rot">Copiar link</span><span class="ic"><svg aria-hidden="true"><use href="#copia"/></svg></span></button>
+            </div>
+            </div>
+            <figure class="palco">
+              <div class="tel"><img src="img/carta.webp" width="600" height="1108" loading="lazy" decoding="async" alt="Prévia da carta digital no celular."></div>
+            </figure>
+            <div class="full msg-box">
+              <p class="copiar-msg" id="copiar-msg" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </article>
+      </li>
+
+      <!-- 3 · Cartel do QR -->
+      <li class="etapa lit" id="qr">
+        <div class="no" aria-hidden="true"><span>3</span></div>
+        <article class="cartao rv" aria-labelledby="t-qr">
+          <div class="cartao-in">
+            <div class="col">
+            <div class="cab"><span class="eyebrow">Etapa 3</span><span class="pronto"><svg aria-hidden="true"><use href="#pronto"/></svg>Pronto</span></div>
+            <h3 id="t-qr">Cartel do QR, para colar ao lado do cartaz</h3>
+            <p class="desc">Quem tem pressa não precisa ler tudo: escaneia com a câmera e leva a carta no celular. Quem prefere, lê o cartaz ou tira uma foto dele.</p>
+            <div class="acoes">
+              <a class="b baixar" href="arquivos/Cartel-QR-A5.pdf" download><span>Baixar A5<small>o principal, para a janela</small></span><span class="ic"><svg aria-hidden="true"><use href="#baixa"/></svg></span></a>
+              <a class="b o baixar" href="arquivos/Cartel-QR-A6.pdf" download><span>Baixar A6<small>pequeno, balcão ou dentro</small></span><span class="ic"><svg aria-hidden="true"><use href="#baixa"/></svg></span></a>
+            </div>
+            </div>
+            <figure class="palco">
+              <div class="par">
+                <img class="folha" src="img/cartel-qr.webp" width="560" height="795" loading="lazy" decoding="async" alt="Prévia do cartel A5.">
+                <img class="folha mini" src="img/cartel-qr.webp" width="560" height="795" loading="lazy" decoding="async" alt="">
+              </div>
+              <figcaption class="legenda">A5 e A6, mesmo desenho</figcaption>
+            </figure>
+            <div class="acc full">
+              <button class="acc-bt" type="button" aria-expanded="false" aria-controls="pn-colar" id="bt-colar">Como colar<span class="chev"><svg width="18" height="18" aria-hidden="true"><use href="#chev"/></svg></span></button>
+              <div class="acc-pn" id="pn-colar" role="region" aria-labelledby="bt-colar" hidden>
+                <ul class="lista">
+                  <li><div><b>Ao lado do cartaz</b>, na altura dos olhos: <span>uns 1,40 a 1,60 m do chão, voltado para quem está na calçada.</span></div></li>
+                  <li><div><b>De frente para fora.</b> <span>Sem vidro fosco, grade ou reflexo em cima do QR.</span></div></li>
+                  <li><div><b>Livre ao redor.</b> <span>Nada colado em cima nem encostado nas bordas do quadro branco.</span></div></li>
+                  <li><div><b>O A5 é o principal.</b> <span>O A6 serve para o balcão ou para dentro do salão.</span></div></li>
+                </ul>
+              </div>
+            </div>
+            <div class="teste full" id="teste">
+              <div class="teste-cab"><h4>Teste de 1 minuto</h4><span class="teste-cont" id="teste-cont">0 de 4</span></div>
+              <p>Antes de imprimir tudo, faça isto com uma folha só.</p>
+              <ul class="chk">
+                <li><label><input type="checkbox" data-k="0"><span class="caixa"><svg aria-hidden="true" style="color:#F4EEE8"><use href="#certo"/></svg></span><span class="txt">Imprimi 1 folha do cartel</span></label></li>
+                <li><label><input type="checkbox" data-k="1"><span class="caixa"><svg aria-hidden="true" style="color:#F4EEE8"><use href="#certo"/></svg></span><span class="txt">Escaneei com um celular e a carta abriu</span></label></li>
+                <li><label><input type="checkbox" data-k="2"><span class="caixa"><svg aria-hidden="true" style="color:#F4EEE8"><use href="#certo"/></svg></span><span class="txt">Escaneei com outro celular (um iPhone e um Android, se puder)</span></label></li>
+                <li><label><input type="checkbox" data-k="3"><span class="caixa"><svg aria-hidden="true" style="color:#F4EEE8"><use href="#certo"/></svg></span><span class="txt">A carta abriu em 1 ou 2 segundos</span></label></li>
+              </ul>
+              <div class="teste-fim">
+                <span class="ok" id="teste-ok" aria-live="polite"></span>
+                <button class="limpar" type="button" id="limpar">Desmarcar</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </li>
+
+      <!-- 4 · Site -->
+      <li class="etapa lit" id="site">
+        <div class="no" aria-hidden="true"><span>4</span></div>
+        <article class="cartao rv" aria-labelledby="t-site">
+          <div class="cartao-in">
+            <div class="col">
+            <div class="cab"><span class="eyebrow">Etapa 4</span><span class="pronto"><svg aria-hidden="true"><use href="#pronto"/></svg>Pronto</span></div>
+            <h3 id="t-site">Seu site</h3>
+            <p class="desc">O site completo, com fotos, perguntas frequentes e o botão do WhatsApp.</p>
+            <p class="url">julianaoliveira.es</p>
+            <div class="acoes um">
+              <a class="b" href="https://julianaoliveira.es/" target="_blank" rel="noopener">Abrir o site<span class="ic"><svg aria-hidden="true"><use href="#seta"/></svg></span></a>
+            </div>
+            </div>
+            <figure class="palco">
+              <div class="tel"><img src="img/site.webp" width="600" height="1108" loading="lazy" decoding="async" alt="Prévia do início do site no celular."></div>
+            </figure>
+          </div>
+        </article>
+      </li>
+
+      <!-- 5 · Sua marca e seu Instagram (100% consolidado, voz do Diogo) -->
+      <li class="etapa lit" id="instagram">
+        <div class="no" aria-hidden="true"><span>5</span></div>
+        <article class="cartao wide rv" aria-labelledby="t-insta">
+          <div class="cartao-in">
+            <div class="cab">
+              <span class="eyebrow">Etapa 5</span>
+              <span class="pronto"><svg aria-hidden="true"><use href="#pronto"/></svg>Pronto para aplicar</span>
+            </div>
+            <h3 id="t-insta">Sua assinatura e o seu Instagram</h3>
+            <p class="desc">Para quem chega pelo Instagram sentir na hora que é a mesma profissional do site e da carta, eu desenhei a sua assinatura, os 6 destaques e organizei a vitrine do seu perfil com as fotos reais do salão.</p>
+
+            <div class="brand-showcase">
+              <div class="brand-piece">
+                <img src="pacote-final-aprovado/logo-alex-brush/logo-escuro.png" alt="Assinatura Juliana Oliveira">
+                <b>Sua assinatura</b>
+                <small>Sobre ameixa</small>
+              </div>
+              <div class="brand-piece light">
+                <img src="pacote-final-aprovado/logo-alex-brush/logo-claro.png" alt="Assinatura sobre papel claro">
+                <b>Versão clara</b>
+                <small>Para documentos</small>
+              </div>
+              <div class="brand-piece">
+                <img src="pacote-final-aprovado/favicon-alex-brush/icon-192.png" alt="Ícone J com losango">
+                <b>Ícone do site</b>
+                <small>Na aba do celular</small>
+              </div>
+              <div class="brand-piece">
+                <img src="pacote-final-aprovado/logo-alex-brush/selo-alicante-v3.png" alt="Selo Juliana Oliveira Alicante">
+                <b>Selo de Alicante</b>
+                <small>Detalhe da marca</small>
+              </div>
+            </div>
+
+            <div class="ig-wrap">
+              <div class="ig-phone" aria-label="Prévia de como fica o seu Instagram">
+                <div class="ig-top"><span>9:41</span><span>5G</span></div>
+                <div class="ig-bar"><span>‹ julianaoliveira_cabelos</span><span>•••</span></div>
+                <div class="ig-head">
+                  <div class="ig-av"><img src="pacote-final-aprovado/avatar-instagram/avatar-gemini-hero-M.jpg" alt="Seu novo avatar no fundo ameixa"></div>
+                  <div class="ig-stats">
+                    <div><b>345</b><span>publicaciones</span></div>
+                    <div><b>1.617</b><span>seguidores</span></div>
+                    <div><b>313</b><span>seguidos</span></div>
+                  </div>
+                </div>
+                <div class="ig-bio">
+                  <b>Juliana Oliveira · Peluquera en Alicante</b>
+                  <div class="cat">Salud y belleza</div>
+                  Peluquera brasileña en Alicante<br>
+                  Mechas · Corte · Color · Tratamientos<br>
+                  C/ Gral. O’Donnell 20 · Alicante<br>
+                  ↓ Cita por WhatsApp y carta de precios<br>
+                  <a href="https://wa.me/5512974063847" target="_blank" rel="noopener">wa.me/… · +1 enlace (carta)</a>
+                </div>
+                <div class="ig-hls" id="ju-hls"></div>
+                <div class="ig-grid">
+                  <div class="ig-cell"><img src="assets/instagram-exemplos/criados/ig-post-hola.png" alt="Hola, soy Juliana"><span class="ig-pin">📌</span></div>
+                  <div class="ig-cell"><img src="assets/instagram-exemplos/reais/Df7HlKAsWn3.jpg" alt="Balayage loiro bege"></div>
+                  <div class="ig-cell"><img src="assets/instagram-exemplos/criados/ig-post-cita.png" alt="Qué pedir en tu primera cita"><span class="ig-pin">📌</span></div>
+                  <div class="ig-cell"><img src="assets/instagram-exemplos/reais/DY908fjEWFH.jpg" alt="Loiro dourado com ondas"></div>
+                  <div class="ig-cell"><img src="assets/instagram-exemplos/criados/ig-post-resultado.png" alt="Resultado assinado"></div>
+                  <div class="ig-cell"><img src="assets/instagram-exemplos/reais/DY7mUT-MdLZ.jpg" alt="Morena iluminada"></div>
+                </div>
+              </div>
+
+              <div style="display:grid;gap:14px;align-content:start">
+                <p class="desc"><b>O que muda no seu perfil:</b></p>
+                <ul class="lista">
+                  <li><div><b>Sua foto na cor do site.</b> <span>Coloquei o fundo ameixa atrás de você para dar unidade com o seu site e sua carta.</span></div></li>
+                  <li><div><b>6 destaques na ordem certa.</b> <span>Toque em qualquer círculo ao lado para ver a capa ampliada: primeiro os <em>Resultados</em>, depois <em>Servicios, Reseñas, Dónde, Cita</em> e o seu <em>J</em> em <em>Sobre mí</em>.</span></div></li>
+                  <li><div><b>WhatsApp direto na bio + carta logo abaixo.</b> <span>Quem já quer marcar chama você em um toque (e você já vê que veio do Instagram), e quem quer conferir os preços abre a sua carta digital.</span></div></li>
+                  <li><div><b>Posts fixados no topo.</b> <span>Quem chega agora vê primeiro quem você é e como pedir horário sem dúvida.</span></div></li>
+                </ul>
+                <div class="acoes um">
+                  <button class="b" type="button" id="ver-abertura-marca"><span>Ver sua assinatura abrindo</span><span class="ic"><svg aria-hidden="true"><use href="#seta"/></svg></span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </li>
+    </ol>
+    </div>
+
+    <!-- O que eu escolhi · concorda ou quer mudar? -->
+    <h2 class="trilha-tit rv" id="decisoes">O que eu escolhi · sua opinião</h2>
+    <article class="cartao wide rv" aria-labelledby="t-decisoes">
+      <div class="cartao-in">
+        <div class="cab"><span class="eyebrow">Antes de publicar</span><span class="preparo"><span class="pulso" aria-hidden="true"></span>Para você conferir</span></div>
+        <h3 id="t-decisoes">Minhas decisões — me diz se concorda ou quer mudar algo</h3>
+        <p class="desc">Separei abaixo tudo o que eu já defini para a sua marca e para o seu Instagram. Veja ponto por ponto, marque se está bom assim ou se prefere ajustar algo, e depois copie sua resposta para me mandar no WhatsApp.</p>
+
+        <div class="dec-list" id="dec-list">
+          <div class="dec-item" data-id="1" data-tit="Cor ameixa + assinatura Alex Brush">
+            <div class="dec-head">
+              <b>1. Cor oficial e sua assinatura</b>
+              <span>Fundo ameixa da marca combinando com o seu site e a carta, sua assinatura escrita à mão com o losango dourado e o ícone «J» na aba do navegador.</span>
+            </div>
+            <div class="dec-opts">
+              <button class="dec-bt" type="button" data-v="ok" aria-pressed="true">Concordo</button>
+              <button class="dec-bt" type="button" data-v="mudar" aria-pressed="false">Quero ajustar</button>
+            </div>
+            <input class="dec-obs" type="text" hidden placeholder="Escreva aqui o que você quer ajustar...">
+          </div>
+
+          <div class="dec-item" data-id="2" data-tit="Foto de perfil no Instagram">
+            <div class="dec-head">
+              <b>2. Sua foto de perfil no Instagram</b>
+              <span>Seu retrato recortado no mesmo fundo ameixa do site para dar unidade na hora em que alguém abre o seu perfil.</span>
+            </div>
+            <div class="dec-opts">
+              <button class="dec-bt" type="button" data-v="ok" aria-pressed="true">Concordo</button>
+              <button class="dec-bt" type="button" data-v="mudar" aria-pressed="false">Quero ajustar</button>
+            </div>
+            <input class="dec-obs" type="text" hidden placeholder="Prefere outra foto ou outro fundo? Me diz aqui...">
+          </div>
+
+          <div class="dec-item" data-id="3" data-tit="Ordem dos 6 destaques">
+            <div class="dec-head">
+              <b>3. Os 6 destaques e a ordem no topo</b>
+              <span>Resultados · Servicios · Reseñas · Dónde · Cita · Sobre mí (e o «Depilación» que existe hoje passa para dentro de Servicios, com capas no padrão da marca).</span>
+            </div>
+            <div class="dec-opts">
+              <button class="dec-bt" type="button" data-v="ok" aria-pressed="true">Concordo</button>
+              <button class="dec-bt" type="button" data-v="mudar" aria-pressed="false">Quero ajustar</button>
+            </div>
+            <input class="dec-obs" type="text" hidden placeholder="Quer mudar algum destaque ou a ordem?">
+          </div>
+
+          <div class="dec-item" data-id="4" data-tit="Links da bio (WhatsApp primeiro + Carta depois)">
+            <div class="dec-head">
+              <b>4. Link da bio no Instagram</b>
+              <span>Deixar o seu WhatsApp direto em 1º lugar (já chegando com «vi tu Instagram») e a sua carta de preços (julianaoliveira.es/carta/) em 2º lugar, sem usar encurtador externo.</span>
+            </div>
+            <div class="dec-opts">
+              <button class="dec-bt" type="button" data-v="ok" aria-pressed="true">Concordo</button>
+              <button class="dec-bt" type="button" data-v="mudar" aria-pressed="false">Quero ajustar</button>
+            </div>
+            <input class="dec-obs" type="text" hidden placeholder="Prefere mandar direto para o site, só WhatsApp ou assim mesmo?">
+          </div>
+
+          <div class="dec-item" data-id="5" data-tit="Bio, atendimento e dias que o salão fecha">
+            <div class="dec-head">
+              <b>5. Texto da bio + 2 confirmações suas</b>
+              <span>Deixei «Peluquera brasileña en Alicante», seus serviços principais e o endereço. <strong>Confirme para mim:</strong> você atende uma cliente por vez (para eu decidir se coloco isso na bio) e tem alguma data de férias ou feriado que você fecha para eu já atualizar no site?</span>
+            </div>
+            <div class="dec-opts">
+              <button class="dec-bt" type="button" data-v="ok" aria-pressed="true">Concordo</button>
+              <button class="dec-bt" type="button" data-v="mudar" aria-pressed="false">Responder / ajustar</button>
+            </div>
+            <input class="dec-obs" type="text" hidden placeholder="Ex.: atendo 1 por vez sim / fecho nos dias...">
+          </div>
+
+          <div class="dec-item" data-id="6" data-tit="Posts fixados e ritmo de 1 a 2 por semana">
+            <div class="dec-head">
+              <b>6. Posts fixados no topo e ritmo semanal</b>
+              <span>Fixar 2 posts no topo («Hola, soy Juliana» e «Qué pedir en tu primera cita») e manter ritmo leve de 1 a 2 posts por semana com trabalhos reais do salão.</span>
+            </div>
+            <div class="dec-opts">
+              <button class="dec-bt" type="button" data-v="ok" aria-pressed="true">Concordo</button>
+              <button class="dec-bt" type="button" data-v="mudar" aria-pressed="false">Quero ajustar</button>
+            </div>
+            <input class="dec-obs" type="text" hidden placeholder="Quer sugerir algum outro tema de post?">
+          </div>
+        </div>
+
+        <div class="dec-resumo" id="dec-resumo" aria-live="polite"></div>
+        <div class="acoes um">
+          <button class="b" type="button" id="dec-copiar"><span id="dec-copiar-rot">Copiar minha resposta para o WhatsApp</span><span class="ic"><svg aria-hidden="true"><use href="#copia"/></svg></span></button>
+        </div>
+        <div class="msg-box"><p class="copiar-msg" id="dec-msg" role="status" aria-live="polite"></p></div>
+      </div>
+    </article>
+
+    <!-- O que o site faz por você -->
+    <h2 class="trilha-tit rv">O que o site faz por você</h2>
+    <article class="cartao wide rv" aria-labelledby="t-faz">
+      <div class="cartao-in">
+        <div class="cab"><span class="eyebrow">Sempre ligado</span><span class="pronto"><svg aria-hidden="true"><use href="#pronto"/></svg>Pronto</span></div>
+        <h3 id="t-faz">Trabalhos que o site faz sozinho</h3>
+        <p class="desc">Coisas que já funcionam hoje, sem você fazer nada. Quando entrar uma novidade, ela aparece aqui com a data.</p>
+        <ul class="lista">
+          <li><div><b>Mostra se o salão está aberto.</b> <span>O botão do WhatsApp e a página de erro dizem «abierto» ou «cerrado», sempre pela hora da Espanha. <i>03/12</i> <a class="ver" href="https://julianaoliveira.es/" target="_blank" rel="noopener">Ver no site</a></span></div></li>
+          <li><div><b>Cada serviço leva ao seu WhatsApp.</b> <span>A cliente toca no serviço e a mensagem já sai escrita, dizendo o que ela quer. <i>03/12</i> <a class="ver" href="https://julianaoliveira.es/#servicios" target="_blank" rel="noopener">Ver os serviços</a></span></div></li>
+          <li><div><b>Tem o mapa do site para o Google.</b> <span>Um índice das páginas e os dados do salão ficam prontos para o Google ler. <i>03/12</i> <a class="ver" href="https://julianaoliveira.es/sitemap.xml" target="_blank" rel="noopener">Ver o índice</a></span></div></li>
+          <li><div><b>Abre rápido no celular.</b> <span>Nota 98 de 100 no teste de velocidade do Google. <i>03/12</i> <a class="ver" href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fjulianaoliveira.es%2F" target="_blank" rel="noopener">Ver o teste</a></span></div></li>
+          <li><div><b>Preços iguais aos da carta.</b> <span>O site e a carta digital mostram os mesmos valores. <i>03/12</i> <a class="ver" href="https://julianaoliveira.es/carta/" target="_blank" rel="noopener">Ver a carta</a> <a class="ver" href="https://julianaoliveira.es/#servicios" target="_blank" rel="noopener">Ver no site</a></span></div></li>
+          <li><div><b>Página de erro e «Cómo llegar» feitas para você.</b> <span>Quem erra o endereço ou quer chegar ao salão encontra o caminho. <i>03/12</i> <a class="ver" href="https://julianaoliveira.es/pagina-que-nao-existe" target="_blank" rel="noopener">Ver a página de erro</a> <a class="ver" href="https://julianaoliveira.es/#donde" target="_blank" rel="noopener">Ver «Cómo llegar»</a></span></div></li>
+        </ul>
+      </div>
+    </article>
+
+    <h2 class="trilha-tit prep-tit rv">Em preparo</h2>
+    <ol class="trilha" start="6">
+      <li class="etapa prep">
+        <div class="no" aria-hidden="true"><span>6</span></div>
+        <article class="cartao prep rv" aria-labelledby="t-google">
+          <div class="cartao-in">
+            <div class="cab"><span class="eyebrow">Próxima etapa</span><span class="preparo"><span class="pulso" aria-hidden="true"></span>Em preparo</span></div>
+            <h3 id="t-google">Ficha no Google e novos posts</h3>
+            <p class="desc">Estou preparando a sua ficha no Google e a próxima leva de posts do Instagram; assim que estiverem prontos, aparecem aqui.</p>
+          </div>
+        </article>
+      </li>
+    </ol>
+  </main>
+
+  <footer class="rv">
+    <svg class="mono" aria-hidden="true"><use href="#mono"/></svg>
+    <p>Página privada, só para você. Não aparece no Google.</p>
+  </footer>
+</div>
+
+<dialog class="ju-modal" id="ju-modal" aria-labelledby="jm-tit">
+  <div class="ju-modal-in">
+    <div class="ju-modal-head">
+      <h3 id="jm-tit" style="font:400 24px/1.1 Gloock,Georgia,serif">Destaque</h3>
+      <button class="ju-modal-close" type="button" id="jm-close" aria-label="Fechar">×</button>
+    </div>
+    <div id="jm-body"></div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var doc = document.documentElement;
+  var calmo = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var temIO = 'IntersectionObserver' in window;
+  if (!calmo && temIO) doc.classList.add('js');
+
+  if (doc.classList.contains('js')) {
+    var etapas = [].slice.call(document.querySelectorAll('.etapa.lit'));
+    etapas.forEach(function(e){ e.classList.remove('lit'); });
+    var io = new IntersectionObserver(function(ents){
+      ents.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -24px 0px', threshold: 0 });
+    document.querySelectorAll('.rv').forEach(function(el){ io.observe(el); });
+    setTimeout(function(){ document.querySelectorAll('.rv:not(.in)').forEach(function(el){ el.classList.add('in'); }); }, 400);
+
+    var trilha = document.getElementById('trilha');
+    var linha = document.getElementById('linha');
+    var pedido = false;
+    function desenha(){
+      pedido = false;
+      var r = trilha.getBoundingClientRect();
+      var alvo = window.innerHeight * 0.62;
+      var p = Math.max(0, Math.min(1, (alvo - r.top) / Math.max(1, r.height)));
+      linha.style.transform = 'scaleY(' + p.toFixed(4) + ')';
+      etapas.forEach(function(e){ if (e.querySelector('.no').getBoundingClientRect().top + 22 < alvo) e.classList.add('lit'); });
+    }
+    function agenda(){ if (!pedido) { pedido = true; requestAnimationFrame(desenha); } }
+    window.addEventListener('scroll', agenda, { passive: true });
+    window.addEventListener('resize', agenda);
+    desenha();
+  }
+
+  document.querySelectorAll('.acc-bt').forEach(function(bt){
+    var pn = document.getElementById(bt.getAttribute('aria-controls'));
+    var t;
+    bt.addEventListener('click', function(){
+      var abrir = bt.getAttribute('aria-expanded') !== 'true';
+      bt.setAttribute('aria-expanded', String(abrir));
+      clearTimeout(t);
+      if (abrir) { pn.classList.remove('fechando'); pn.classList.add('abrindo'); pn.hidden = false; void pn.offsetWidth; pn.classList.remove('abrindo'); }
+      else if (doc.classList.contains('js')) { pn.classList.add('fechando'); t = setTimeout(function(){ pn.hidden = true; pn.classList.remove('fechando'); }, 180); }
+      else { pn.hidden = true; }
+    });
+  });
+
+  var bc = document.getElementById('copiar'), rot = document.getElementById('copiar-rot'), msg = document.getElementById('copiar-msg');
+  function avisa(txt){ rot.textContent = 'Link copiado'; msg.textContent = txt; setTimeout(function(){ rot.textContent = 'Copiar link'; }, 2200); }
+  function planoB(link){
+    var ok = false;
+    try {
+      var ta = document.createElement('textarea'); ta.value = link; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+      ok = document.execCommand('copy'); document.body.removeChild(ta);
+    } catch (e) { ok = false; }
+    if (ok) { avisa('Pronto: é só colar no WhatsApp ou onde quiser.'); return; }
+    msg.innerHTML = '';
+    var p = document.createElement('span'); p.textContent = 'Toque no link abaixo, segure e escolha «Copiar»:';
+    var campo = document.createElement('input'); campo.className = 'copiar-campo'; campo.readOnly = true; campo.value = link;
+    msg.appendChild(p); msg.appendChild(campo); campo.focus(); campo.select();
+  }
+  bc.addEventListener('click', function(){
+    var link = bc.getAttribute('data-link');
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(link).then(function(){ avisa('Pronto: é só colar no WhatsApp ou onde quiser.'); }, function(){ planoB(link); });
+      return;
+    }
+    planoB(link);
+  });
+
+  var CH = 'central-juliana-teste-qr';
+  var caixas = [].slice.call(document.querySelectorAll('#teste input[type=checkbox]'));
+  var teste = document.getElementById('teste'), cont = document.getElementById('teste-cont'), okEl = document.getElementById('teste-ok');
+  var salvo = [];
+  try { salvo = JSON.parse(localStorage.getItem(CH) || '[]') || []; } catch (e) { salvo = []; }
+  caixas.forEach(function(c){ c.checked = salvo.indexOf(+c.dataset.k) > -1; });
+  function atualiza(guardar){
+    var feitos = caixas.filter(function(c){ return c.checked; }).map(function(c){ return +c.dataset.k; });
+    cont.textContent = feitos.length + ' de ' + caixas.length;
+    teste.classList.toggle('completo', feitos.length === caixas.length);
+    okEl.textContent = feitos.length === caixas.length ? 'Tudo certo: pode imprimir o resto.' : '';
+    if (guardar) { try { localStorage.setItem(CH, JSON.stringify(feitos)); } catch (e) {} }
+  }
+  caixas.forEach(function(c){ c.addEventListener('change', function(){ atualiza(true); }); });
+  document.getElementById('limpar').addEventListener('click', function(){ caixas.forEach(function(c){ c.checked = false; }); atualiza(true); });
+  atualiza(false);
+
+  /* Destaques finais + modal de prévia */
+  var HLS = [
+    { lbl:'Resultados', img:'pacote-final-aprovado/destaques-1080x1920/02-resultados.png', desc:'Antes e depois reais do salão.' },
+    { lbl:'Servicios', img:'pacote-final-aprovado/destaques-1080x1920/01-servicios.png', desc:'Cortes, mechas, coloración, tratamentos e depilação.' },
+    { lbl:'Reseñas', img:'pacote-final-aprovado/destaques-1080x1920/03-resenas.png', desc:'O que as suas clientes falam do atendimento.' },
+    { lbl:'Dónde', img:'pacote-final-aprovado/destaques-1080x1920/04-donde.png', desc:'Onde fica o salão em Alicante e como chegar.' },
+    { lbl:'Cita', img:'pacote-final-aprovado/destaques-1080x1920/05-cita.png', desc:'Horários e como marcar pelo WhatsApp.' },
+    { lbl:'Sobre mí', img:'pacote-final-aprovado/destaques-1080x1920/06-sobre-mi.png', desc:'Quem é você e o seu trabalho no salão.' }
+  ];
+  var modal = document.getElementById('ju-modal'), jTit = document.getElementById('jm-tit'), jBody = document.getElementById('jm-body');
+  document.getElementById('ju-hls').innerHTML = HLS.map(function(h, idx){
+    return '<button class="ig-hl" type="button" data-hl="' + idx + '"><div class="ig-hl-c"><img src="' + h.img + '" alt="' + h.lbl + '"></div><span>' + h.lbl + '</span></button>';
+  }).join('');
+  document.getElementById('jm-close').addEventListener('click', function(){ modal.close(); });
+  modal.addEventListener('click', function(e){ if (e.target === modal) modal.close(); });
+  document.getElementById('ju-hls').addEventListener('click', function(e){
+    var bt = e.target.closest('button[data-hl]');
+    if (!bt) return;
+    var h = HLS[+bt.dataset.hl];
+    jTit.textContent = h.lbl;
+    jBody.innerHTML = '<img src="' + h.img + '" style="width:min(240px,70%);aspect-ratio:9/16;border-radius:12px;display:block;margin:0 auto 12px" alt=""><p class="desc">' + h.desc + '</p>';
+    modal.showModal();
+  });
+  document.getElementById('ver-abertura-marca').addEventListener('click', function(){
+    jTit.textContent = 'Sua assinatura';
+    jBody.innerHTML = '<div class="m-logo-box m-play" id="jm-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080"><rect width="1080" height="1080" fill="#2E1426"/><rect x="24" y="24" width="1032" height="1032" fill="none" stroke="#D9B77E" stroke-opacity="0.35" stroke-width="2"/><g transform="translate(125.4,572) scale(1.2488)"><text class="m-wipe" x="0" y="0" font-family="AlexBrush,Georgia,serif" font-size="306" fill="#EFE6D8">J</text><text class="m-wipe" x="214" y="0" font-family="AlexBrush,Georgia,serif" font-size="170" fill="#EFE6D8">uliana</text><path class="m-t" pathLength="1" d="M38 48 C201 85 431 56 617 -8" fill="none" stroke="#EFE6D8" stroke-width="6.0" stroke-linecap="round"/><path class="m-dot" d="M634 -44 L652 -25 L634 -7 L615 -25 Z" fill="#D9B77E"/></g><g class="m-up"><text x="540" y="738" text-anchor="middle" font-family="Gloock,Georgia,serif" font-size="45" letter-spacing="15" fill="#EFE6D8">OLIVEIRA</text><text x="540" y="810" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="600" font-size="22" letter-spacing="8" fill="#D9B77E">PELUQUERA · ALICANTE</text></g></svg></div>';
+    modal.showModal();
+  });
+
+  /* Bloco de decisões · monta resposta pronta para Juliana copiar e enviar */
+  var decList = document.getElementById('dec-list'), decResumo = document.getElementById('dec-resumo'), decBtn = document.getElementById('dec-copiar'), decRot = document.getElementById('dec-copiar-rot'), decMsg = document.getElementById('dec-msg');
+  function montaResumo(){
+    if (!decList || !decResumo) return '';
+    var linhas = ['Oi Diogo, vi a Central e como vai ficar o Instagram:'];
+    [].slice.call(decList.querySelectorAll('.dec-item')).forEach(function(item){
+      var id = item.dataset.id, tit = item.dataset.tit;
+      var mudarBtn = item.querySelector('.dec-bt[data-v="mudar"]');
+      var obs = item.querySelector('.dec-obs').value.trim();
+      var querMudar = mudarBtn && mudarBtn.getAttribute('aria-pressed') === 'true';
+      if (querMudar) {
+        linhas.push(id + '. ' + tit + ': QUERO AJUSTAR' + (obs ? ' (' + obs + ')' : ''));
+      } else {
+        linhas.push(id + '. ' + tit + ': CONCORDO');
+      }
+    });
+    var txt = linhas.join('\n');
+    decResumo.textContent = txt;
+    return txt;
+  }
+  if (decList) {
+    decList.addEventListener('click', function(e){
+      var bt = e.target.closest('.dec-bt');
+      if (!bt) return;
+      var item = bt.closest('.dec-item'), v = bt.dataset.v, obsEl = item.querySelector('.dec-obs');
+      item.querySelectorAll('.dec-bt').forEach(function(b){ b.setAttribute('aria-pressed', String(b === bt)); });
+      obsEl.hidden = (v !== 'mudar');
+      if (v === 'mudar') obsEl.focus();
+      montaResumo();
+    });
+    decList.addEventListener('input', montaResumo);
+    montaResumo();
+  }
+  if (decBtn) {
+    function avisou(m){ decRot.textContent = 'Resposta copiada'; decMsg.textContent = m; setTimeout(function(){ decRot.textContent = 'Copiar minha resposta para o WhatsApp'; }, 2400); }
+    decBtn.addEventListener('click', function(){
+      var txt = montaResumo();
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(txt).then(function(){ avisou('Pronto: agora é só colar no meu WhatsApp.'); }, function(){
+          decMsg.innerHTML = ''; var p = document.createElement('span'); p.textContent = 'Selecione o quadro acima ou abaixo para copiar:';
+          var ta = document.createElement('textarea'); ta.className = 'copiar-campo'; ta.readOnly = true; ta.value = txt; ta.style.minHeight = '110px';
+          decMsg.appendChild(p); decMsg.appendChild(ta); ta.focus(); ta.select();
+        });
+      } else {
+        decMsg.innerHTML = ''; var ta = document.createElement('textarea'); ta.className = 'copiar-campo'; ta.readOnly = true; ta.value = txt; ta.style.minHeight = '110px';
+        decMsg.appendChild(ta); ta.focus(); ta.select();
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>
