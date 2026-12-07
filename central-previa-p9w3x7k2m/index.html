@@ -189,6 +189,7 @@
   .ig-av img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2.5px solid #fff;display:block;background:#2E1426}
   .ig-stats{display:grid;grid-template-columns:repeat(3,1fr);flex:1;text-align:center;font-size:11.5px}
   .ig-stats b{display:block;font-size:14.5px}
+  .ig-stats>div{min-width:0}.ig-stats span{display:block;font-size:10.5px;overflow:hidden;text-overflow:ellipsis}
   .ig-bio{padding:0 14px 8px;font-size:12px;line-height:1.4}
   .ig-bio b{display:block;font-size:12.5px}
   .ig-bio .cat{color:#737373;font-size:11.5px;margin-bottom:2px}
@@ -469,6 +470,10 @@
             </div>
 
             <div class="ig-wrap">
+              <div class="ig-ver" role="group" aria-label="Escolher a versão do texto" style="display:flex;gap:8px;justify-content:center;margin:0 0 10px;flex-wrap:wrap">
+                <button type="button" class="b" data-v="A" aria-pressed="true"><span>Versão 1 · a que você viu</span></button>
+                <button type="button" class="b" data-v="B" aria-pressed="false"><span>Versão 2 · mais busca e mais chamado</span></button>
+              </div>
               <div class="ig-phone" aria-label="Prévia de como fica o seu Instagram">
                 <div class="ig-top"><span>9:41</span><span>5G</span></div>
                 <div class="ig-bar"><span>‹ julianaoliveira_cabelos</span><span>•••</span></div>
@@ -480,13 +485,12 @@
                     <div><b>313</b><span>seguidos</span></div>
                   </div>
                 </div>
-                <div class="ig-bio">
-                  <b>Juliana Oliveira · Peluquera en Alicante</b>
+                <div class="ig-bio" id="ju-bio"><span id="ju-bio-t"><b>Juliana Oliveira · Peluquera en Alicante</b>
                   <div class="cat">Salud y belleza</div>
                   Peluquera brasileña en Alicante<br>
                   Mechas · Corte · Color · Tratamientos<br>
                   C/ Gral. O’Donnell 20 · Alicante<br>
-                  ↓ Cita por WhatsApp y carta de precios<br>
+                  ↓ Cita por WhatsApp y carta de precios<br></span>
                   <a href="https://wa.me/5512974063847" target="_blank" rel="noopener">wa.me/… · +1 enlace (carta)</a>
                 </div>
                 <div class="ig-hls" id="ju-hls"></div>
@@ -684,6 +688,18 @@
     modal.showModal();
   });
 })();
+
+  (function(){
+    var T={A:"<b>Juliana Oliveira · Peluquera en Alicante</b>\n                  <div class=\"cat\">Salud y belleza</div>\n                  Peluquera brasileña en Alicante<br>\n                  Mechas · Corte · Color · Tratamientos<br>\n                  C/ Gral. O’Donnell 20 · Alicante<br>\n                  ↓ Cita por WhatsApp y carta de precios<br>",B:"<b>Juliana | Peluquera Alicante · Mechas · Balayage</b>\n                  <div class=\"cat\">Salud y belleza</div>\n                  Peluquera brasileña · Mechas, balayage y rubios<br>\n                  Corte · Color · Tratamientos<br>\n                  📍 C/ Gral. O’Donnell 20 · Alicante<br>\n                  👇 Pide cita por WhatsApp<br>"};
+    var t=document.getElementById('ju-bio-t'); if(!t) return;
+    document.querySelectorAll('.ig-ver button').forEach(function(b){
+      b.addEventListener('click',function(){
+        t.innerHTML=T[b.dataset.v];
+        document.querySelectorAll('.ig-ver button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');x.style.opacity=x===b?'1':'.6'});
+      });
+    });
+    var a=document.querySelector('.ig-ver button[data-v="B"]'); if(a) a.style.opacity='.6';
+  })();
 </script>
 </body>
 </html>
