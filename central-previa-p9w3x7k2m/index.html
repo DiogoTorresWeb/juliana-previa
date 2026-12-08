@@ -236,6 +236,85 @@
   .pulso{width:8px;height:8px;border-radius:50%;background:var(--ouro);animation:pulso 2.4s ease-in-out infinite}
   @keyframes pulso{50%{opacity:.25}}
 
+  /* ===== Atualização de 08/12 (seção própria; para tirar, apague do comentário INICIO-1208 ao FIM-1208 no corpo) ===== */
+  .nv{margin-top:34px}
+  .nv-cab{position:relative;background:radial-gradient(120% 90% at 50% 0%,#4a2a40 0%,var(--ameixa) 55%,#211219 100%);color:#EFE6D8;
+    padding:32px 22px 28px;border:1px solid var(--ouro);text-align:center}
+  .nv-cab::after{content:"";position:absolute;inset:6px;border:1px solid rgba(217,183,126,.35);pointer-events:none}
+  .nv-cab .selo{color:var(--ouro-claro)}
+  .nv-cab h2{font:400 clamp(30px,8.6vw,44px)/1.06 "Gloock",Georgia,serif;margin:12px auto 0;max-width:16ch;text-wrap:balance}
+  .nv-cab .losango::before,.nv-cab .losango::after{background:var(--ouro-claro)}
+  .nv-cab .losango i{background:var(--ouro-claro)}
+  .resumo{list-style:none;padding:0;margin:0 auto;max-width:36ch;display:grid;gap:10px;text-align:left}
+  .resumo li{display:grid;grid-template-columns:18px 1fr;gap:8px;font-size:15px;line-height:1.45;color:rgba(239,230,216,.92)}
+  .resumo li::before{content:"";width:6px;height:6px;margin:8px 0 0 4px;background:var(--ouro-claro);transform:rotate(45deg)}
+  .resumo a{color:#EFE6D8;text-decoration-color:var(--ouro-claro);text-underline-offset:3px}
+  .nv .cartao + .cartao{margin-top:18px}
+  .nv-num{font:400 15px/1 "Gloock",Georgia,serif;color:var(--ouro-texto)}
+
+  /* antes e depois */
+  .ad{display:grid;gap:12px;grid-template-columns:1fr 1fr;align-items:start}
+  .ad.empilha{grid-template-columns:1fr}
+  .ad.so{grid-template-columns:minmax(0,220px);justify-content:center}
+  @media (min-width:720px){ .ad.empilha{grid-template-columns:1fr 1fr} .ad:not(.empilha):not(.so){max-width:520px;margin:0 auto;width:100%} }
+  .ad figure{position:relative;margin:0;background:var(--creme-2);box-shadow:inset 0 0 0 1px rgba(184,146,90,.3);padding:8px;display:grid;gap:8px;min-width:0}
+  .ad img{display:block;width:100%;height:auto;background:#0d1117}
+  .ad .fone img{border-radius:12px}
+  .ad figcaption{font-size:12.5px;line-height:1.4;color:var(--suave)}
+  .tag{justify-self:start;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+       background:rgba(244,238,232,.94);color:var(--ameixa);box-shadow:0 0 0 1px var(--ouro-fio)}
+  .tag.dep{background:var(--ameixa);color:#EFE6D8;box-shadow:0 0 0 1px var(--ouro-claro)}
+  .porque{display:grid;grid-template-columns:18px 1fr;gap:8px;font-size:14.5px;color:var(--ameixa);background:var(--creme);border-left:2px solid var(--ouro);padding:10px 12px 10px 10px}
+  .porque::before{content:"";width:6px;height:6px;margin:8px 0 0 4px;background:var(--ouro);transform:rotate(45deg)}
+
+  /* votações */
+  .vt{border:0;padding:0;min-width:0;display:grid;gap:14px}
+  .vt legend{padding:0;float:left;width:100%;font:400 clamp(23px,6.4vw,29px)/1.12 "Gloock",Georgia,serif;text-wrap:balance}
+  .vt legend + *{clear:both}
+  .vt-q{font-size:15px;font-weight:600;color:var(--ameixa);margin-top:2px}
+  .ops{display:grid;gap:8px}
+  .op{position:relative;display:flex;align-items:center;gap:12px;min-height:52px;padding:10px 14px;border:1px solid var(--ouro-fio);border-radius:14px;background:#fff;
+      cursor:pointer;font-size:15px;line-height:1.35;-webkit-tap-highlight-color:transparent;transition:background-color 200ms ease,border-color 200ms ease}
+  .op input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
+  .bola{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--ameixa);display:grid;place-items:center;background:#fff}
+  .bola::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--ameixa);transform:scale(0);transition:transform 200ms var(--ease-out)}
+  .op:has(input:checked){background:var(--creme);border-color:var(--ameixa)}
+  .op input:checked ~ .bola::after{transform:scale(1)}
+  .op input:focus-visible ~ .bola{outline:2px solid var(--ameixa);outline-offset:3px}
+  .op .txt{flex:1;min-width:0}
+  .op .txt small{display:block;font-size:12.5px;color:var(--suave);margin-top:2px}
+  .op input[type=text]{display:block;width:100%;margin-top:8px}
+  .icones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .icones .op{flex-direction:column;justify-content:flex-start;text-align:center;padding:10px 6px 12px;gap:8px}
+  .icones img{width:100%;max-width:120px;height:auto;border-radius:50%;display:block}
+  .icones .bola{width:22px;height:22px}
+  .campo,.vt textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--ouro-fio);border-radius:12px;background:#fff;
+      font:400 16px/1.45 "Plus Jakarta Sans",sans-serif;color:var(--ameixa)}
+  .vt textarea{min-height:84px;resize:vertical}
+  .campo:focus,.vt textarea:focus{outline:2px solid var(--ameixa);outline-offset:1px}
+  .nota{display:grid;gap:6px;font-size:14px;font-weight:600;color:var(--suave)}
+  .nomes{display:grid;gap:12px}
+  .nomes label{display:grid;gap:6px;font-size:15px;font-weight:600}
+  .nomes label small{font-weight:500;color:var(--suave);font-size:12.5px}
+  .vt-imgs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+  .vt-imgs figure{margin:0;display:grid;gap:6px;font-size:12.5px;color:var(--suave);text-align:center}
+  .vt-imgs img{display:block;width:100%;height:auto}
+
+  /* envio */
+  .enviar{margin-top:22px;background:var(--ameixa);color:#EFE6D8;padding:6px;border:1px solid var(--ouro)}
+  .enviar-in{border:1px solid rgba(217,183,126,.35);padding:22px 18px;display:grid;gap:12px;text-align:center}
+  .enviar h3{font:400 clamp(24px,6.6vw,30px)/1.1 "Gloock",Georgia,serif}
+  .enviar p{font-size:14.5px;color:rgba(239,230,216,.85);max-width:40ch;margin:0 auto}
+  .enviar .b{background:var(--ouro-claro);border-color:var(--ouro-claro);color:var(--ameixa);min-height:58px}
+  .enviar .b .ic{background:rgba(46,20,38,.12)}
+  .enviar .b.o{background:transparent;color:#EFE6D8;border-color:rgba(239,230,216,.55)}
+  .enviar .b.o .ic{background:rgba(239,230,216,.12)}
+  @media (hover:hover) and (pointer:fine){ .enviar .b:hover{background:#e4c693} .enviar .b.o:hover{background:rgba(239,230,216,.08)} }
+  .enviar-msg{font-size:14px;font-weight:600;color:var(--ouro-claro);min-height:1.4em}
+  .enviar-msg textarea{margin-top:8px;width:100%;min-height:160px;border-radius:10px;padding:10px;font:400 13px/1.4 "Plus Jakarta Sans",sans-serif;color:var(--ameixa)}
+  .fecho{margin:30px auto 0;text-align:center;display:grid;justify-items:center;gap:6px;color:var(--suave);font-size:14px}
+  .fecho .ass{font:400 44px/1.1 "AlexBrush",Georgia,serif;color:var(--ameixa)}
+
   footer{margin-top:56px;text-align:center;font-size:13px;color:var(--suave);display:grid;justify-items:center;gap:10px}
   footer .mono{width:26px;height:36px;margin:0}
 
@@ -254,6 +333,7 @@
     .acoes{grid-template-columns:1fr 1fr;margin-top:6px}
     .acoes.um{grid-template-columns:minmax(0,260px)}
     .cartao-in > .full{grid-column:1 / -1}
+    .nv-cab{padding:44px 40px 38px}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{transition:none!important;animation:none!important}
@@ -286,10 +366,12 @@
     <div class="progresso" role="group" aria-label="Andamento das entregas">
       <div class="progresso-rot"><span><b>5</b> entregas prontas</span><span>1 em preparo</span></div>
       <div class="seg" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span class="prep"></span></div>
+      <p class="progresso-rot" style="margin-top:10px;justify-content:center">Instagram: quase tudo aplicado em 07 e 08/12</p>
     </div>
 
     <nav aria-label="Atalhos para as etapas">
       <ul class="atalhos">
+        <li><a href="#novidades" style="background:var(--ameixa);color:var(--creme);border-color:var(--ameixa)">Novidades · 08/12</a></li>
         <li><a href="#cartaz">1 · Cartaz</a></li>
         <li><a href="#carta">2 · Carta digital</a></li>
         <li><a href="#qr">3 · Cartel do QR</a></li>
@@ -300,6 +382,206 @@
   </header>
 
   <main>
+    <!-- INICIO-1208 · Atualização de 08/12. Para esconder da Juliana, apague daqui até FIM-1208 (e o atalho «Novidades» no topo). -->
+    <section class="nv" id="novidades" aria-labelledby="t-nv">
+      <header class="nv-cab rv">
+        <div class="selo">Atualização de 08/12</div>
+        <h2 id="t-nv">O que mudou e o que preciso de você</h2>
+        <div class="losango" aria-hidden="true"><i></i></div>
+        <ul class="resumo">
+          <li><span>Seu Instagram está com foto nova, bio em 4 linhas e um link só na bio.</span></li>
+          <li><span>Os destaques ganharam capas na cor da sua marca.</span></li>
+          <li><span>A carta de preços ficou nova. Os preços não mudaram: conferimos com a sua tabela, um a um.</span></li>
+          <li><span>O link da bio agora abre uma página com WhatsApp, preços, como chegar e o site.</span></li>
+          <li><span><a href="#preciso">Lá embaixo tem 7 perguntas para você.</a> As respostas chegam para mim pelo WhatsApp.</span></li>
+        </ul>
+      </header>
+
+      <h2 class="trilha-tit rv">O que já mudou</h2>
+
+      <article class="cartao wide rv" aria-labelledby="t-ad1">
+        <div class="cartao-in">
+          <div class="cab"><span class="eyebrow">Instagram</span><span class="pronto"><svg aria-hidden="true"><use href="#pronto"/></svg>Feito · 07/12</span></div>
+          <h3 id="t-ad1">Seu perfil</h3>
+          <div class="ad empilha">
+            <figure><span class="tag">Antes</span><img src="img-atualizacao-1208/perfil-antes.webp" width="720" height="503" loading="lazy" decoding="async" alt="Perfil antes: bio comprida, só Alicante como local e o link wa.link."><figcaption>Bio comprida, só «Alicante» como endereço e um link curto do WhatsApp.</figcaption></figure>
+            <figure><span class="tag dep">Depois</span><img src="img-atualizacao-1208/perfil-depois.webp" width="720" height="503" loading="lazy" decoding="async" alt="Perfil depois: foto nova com fundo ameixa, bio em 4 linhas com o endereço do salão e o link julianaoliveira.es/links."><figcaption>Foto nova no fundo da marca, bio em 4 linhas com o endereço do salão e um link só.</figcaption></figure>
+          </div>
+          <p class="porque"><span>Quem chega de fora entende rápido o que você faz e onde fica, e tem um caminho só para te chamar. O nome do perfil você mesma já tinha trocado; nele eu não mexi.</span></p>
+        </div>
+      </article>
+
+      <article class="cartao wide rv" aria-labelledby="t-ad2">
+        <div class="cartao-in">
+          <div class="cab"><span class="eyebrow">Instagram</span><span class="pronto"><svg aria-hidden="true"><use href="#pronto"/></svg>Feito · 08/12</span></div>
+          <h3 id="t-ad2">Destaques com capas novas</h3>
+          <div class="ad empilha">
+            <figure><span class="tag">Antes</span><img src="img-atualizacao-1208/destaques-antes.webp" width="720" height="194" loading="lazy" decoding="async" alt="Antes: só o destaque Depilación."><figcaption>Só o destaque de Depilación.</figcaption></figure>
+            <figure><span class="tag dep">Depois</span><img src="img-atualizacao-1208/destaques-depois.webp" width="720" height="394" loading="lazy" decoding="async" alt="Depois: Resultados, Servicios, Dónde, Pedir cita, Reseñas e Sobre mí com capas ameixa e dourado, e Depilación como estava."><figcaption>Resultados, Servicios, Dónde, Pedir cita, Reseñas e Sobre mí, com capas em ameixa, creme e dourado. Depilación ficou como estava (veja a pergunta 1).</figcaption></figure>
+          </div>
+          <p class="porque"><span>Quem visita o perfil acha sozinha o que procura: trabalhos, serviços, endereço e como marcar. Para alguns destaques preparei stories com um botão que leva ao site (opiniões, como chegar, pedir cita). Ainda vou testar se esse botão continua funcionando dentro do destaque.</span></p>
+        </div>
+      </article>
+
+      <article class="cartao wide rv" aria-labelledby="t-ad3">
+        <div class="cartao-in">
+          <div class="cab"><span class="eyebrow">Site</span><span class="pronto"><svg aria-hidden="true"><use href="#pronto"/></svg>No ar · 08/12</span></div>
+          <h3 id="t-ad3">Carta de preços com cara nova</h3>
+          <div class="ad">
+            <figure class="fone"><span class="tag">Antes</span><img src="img-atualizacao-1208/carta-antes.webp" width="480" height="785" loading="lazy" decoding="async" alt="Carta antes, no celular: a barra das abas deixava um vão no topo."><figcaption>No celular, a barra das abas deixava um vão no topo, e o texto aparecia por trás.</figcaption></figure>
+            <figure class="fone"><span class="tag dep">Depois</span><img src="img-atualizacao-1208/carta-depois.webp" width="480" height="948" loading="lazy" decoding="async" alt="Carta depois: cabeçalho ameixa com a assinatura Juliana Oliveira, escolha Tu pelo e Mechas e iluminados em destaque."><figcaption>Sua assinatura no topo, a escolha «Tu pelo» (Corto, Medio, Largo) e Mechas e iluminados em destaque.</figcaption></figure>
+          </div>
+          <div class="ad so"><figure><img src="img-atualizacao-1208/carta-fecho.webp" width="600" height="508" loading="lazy" decoding="async" alt="Fim da carta: losango dourado, assinatura Juliana Oliveira e o endereço do salão sobre creme."><figcaption>O fim da carta: losango, sua assinatura e o endereço.</figcaption></figure></div>
+          <p class="porque"><span>A cliente escolhe o comprimento do cabelo e vê o preço dela, e a carta fica com a mesma cara do site. Serviços e preços não mudaram: conferimos todos com a sua tabela, um a um.</span></p>
+          <div class="acoes um"><a class="b o" href="https://julianaoliveira.es/carta/" target="_blank" rel="noopener">Abrir a carta<span class="ic"><svg aria-hidden="true"><use href="#seta"/></svg></span></a></div>
+        </div>
+      </article>
+
+      <article class="cartao wide rv" aria-labelledby="t-ad4">
+        <div class="cartao-in">
+          <div class="cab"><span class="eyebrow">Site</span><span class="pronto"><svg aria-hidden="true"><use href="#pronto"/></svg>No ar · 07/12</span></div>
+          <h3 id="t-ad4">Página de links (novidade)</h3>
+          <div class="ad so">
+            <figure class="fone"><span class="tag dep">Novo</span><img src="img-atualizacao-1208/links.webp" width="363" height="786" loading="lazy" decoding="async" alt="Página de links: sua foto, assinatura, botão Pedir cita por WhatsApp, Precios y servicios, Cómo llegar e Mi web."><figcaption>É o que abre quando tocam no link da sua bio.</figcaption></figure>
+          </div>
+          <p class="porque"><span>Num toque a cliente te chama no WhatsApp, e a mensagem já sai escrita com «vi tu Instagram», então você sabe de onde ela veio. Ali também estão os preços, como chegar e o site.</span></p>
+          <div class="acoes um"><a class="b o" href="https://julianaoliveira.es/links/" target="_blank" rel="noopener">Abrir a página<span class="ic"><svg aria-hidden="true"><use href="#seta"/></svg></span></a></div>
+        </div>
+      </article>
+
+      <h2 class="trilha-tit rv" id="preciso">Preciso de você</h2>
+      <p class="desc rv" style="margin:-6px 0 18px">Marque o que preferir. A nota é opcional. Se fechar a página, suas respostas continuam aqui quando você voltar.</p>
+
+      <form id="respostas" onsubmit="return false">
+        <article class="cartao wide rv"><div class="cartao-in">
+          <fieldset class="vt" data-tit="1. Depilación">
+            <legend><span class="nv-num">1 · </span>Depilación</legend>
+            <p class="desc">O destaque de Depilación hoje é o seu story antigo. Preparei um story novo no visual da marca, sem preço. Para ficar completo, ele precisa de fotos reais do serviço, e essas só você tem.</p>
+            <div class="vt-imgs">
+              <figure><img src="img-atualizacao-1208/depilacion-hoje.webp" width="230" height="230" loading="lazy" decoding="async" alt="Capa atual do destaque Depilación, com pote de cera." style="border-radius:50%;max-width:150px;margin:0 auto">O de hoje</figure>
+              <figure><img src="img-atualizacao-1208/depilacion-story.webp" width="480" height="853" loading="lazy" decoding="async" alt="Story novo: Técnica clásica, Depilación brasileña, con cera caliente tradicional." style="border-radius:10px">A proposta</figure>
+            </div>
+            <p class="vt-q" id="q1a-t">Quer um destaque de Depilación com o visual novo?</p>
+            <div class="ops" role="radiogroup" aria-labelledby="q1a-t" data-lbl="Destaque novo">
+              <label class="op"><input type="radio" name="q1" value="Sim, vou mandar fotos"><span class="bola"></span><span class="txt">Sim, vou mandar fotos</span></label>
+              <label class="op"><input type="radio" name="q1" value="Sim, sem fotos por enquanto"><span class="bola"></span><span class="txt">Sim, sem fotos por enquanto</span></label>
+              <label class="op"><input type="radio" name="q1" value="Agora não"><span class="bola"></span><span class="txt">Agora não</span></label>
+              <label class="op"><input type="radio" name="q1" value="Prefiro deixar como está"><span class="bola"></span><span class="txt">Prefiro deixar como está</span></label>
+            </div>
+            <p class="vt-q" id="q1b-t">Qual ícone você prefere para a capa?</p>
+            <div class="ops icones" role="radiogroup" aria-labelledby="q1b-t" data-lbl="Ícone">
+              <label class="op"><input type="radio" name="q1icone" value="G · Lótus"><img src="img-atualizacao-1208/icone-g-lotus.webp" width="240" height="240" loading="lazy" decoding="async" alt=""><span class="bola"></span><span class="txt">Lótus<small>a minha escolha</small></span></label>
+              <label class="op"><input type="radio" name="q1icone" value="A · Gota"><img src="img-atualizacao-1208/icone-a-gota.webp" width="240" height="240" loading="lazy" decoding="async" alt=""><span class="bola"></span><span class="txt">Gota</span></label>
+              <label class="op"><input type="radio" name="q1icone" value="F · Pluma"><img src="img-atualizacao-1208/icone-f-pluma.webp" width="240" height="240" loading="lazy" decoding="async" alt=""><span class="bola"></span><span class="txt">Pluma</span></label>
+            </div>
+            <label class="nota">Quer deixar uma nota?<textarea name="q1nota" data-lbl="Nota" rows="3"></textarea></label>
+          </fieldset>
+        </div></article>
+
+        <article class="cartao wide rv"><div class="cartao-in">
+          <fieldset class="vt" data-tit="2. Balayage">
+            <legend><span class="nv-num">2 · </span>«Balayage»</legend>
+            <p class="desc">A palavra «balayage» estava na sua bio antiga e eu mantive na nova. Na carta e no site aparece só «Mechas». Quero deixar tudo igual.</p>
+            <p class="vt-q" id="q2-t">Você faz balayage? Quer que apareça na bio e na carta?</p>
+            <div class="ops" role="radiogroup" aria-labelledby="q2-t" data-lbl="Resposta">
+              <label class="op"><input type="radio" name="q2" value="Sim, faço. Pode pôr na bio e na carta"><span class="bola"></span><span class="txt">Sim, faço. Pode pôr na bio e na carta</span></label>
+              <label class="op"><input type="radio" name="q2" value="Prefiro só «mechas»"><span class="bola"></span><span class="txt">Prefiro só «mechas»</span></label>
+              <label class="op"><input type="radio" name="q2" value="Outra palavra:"><span class="bola"></span><span class="txt">Outra palavra:<input class="campo" type="text" name="q2outra" aria-label="Qual palavra?" placeholder="Escreva aqui"></span></label>
+            </div>
+            <label class="nota">Quer deixar uma nota?<textarea name="q2nota" data-lbl="Nota" rows="3"></textarea></label>
+          </fieldset>
+        </div></article>
+
+        <article class="cartao wide rv"><div class="cartao-in">
+          <fieldset class="vt" data-tit="3. Nomes da carta">
+            <legend><span class="nv-num">3 · </span>Nomes da carta que pedem uma frase sua</legend>
+            <p class="desc">Tem cliente que não sabe o que é cada serviço. Escreva uma frase curta, do seu jeito, em espanhol ou em português. Eu não invento nada: uso só o que você escrever. Pode deixar em branco o que preferir.</p>
+            <div class="nomes">
+              <label>Morena iluminada<input class="campo" type="text" name="q3morena" data-lbl="Morena iluminada" placeholder="Uma frase sua"></label>
+              <label>Flash blond e Power blond<small>qual a diferença entre os dois</small><input class="campo" type="text" name="q3blond" data-lbl="Flash blond e Power blond" placeholder="Uma frase sua"></label>
+              <label>Spa Mist<input class="campo" type="text" name="q3spa" data-lbl="Spa Mist" placeholder="Uma frase sua"></label>
+              <label>Matización<input class="campo" type="text" name="q3matiz" data-lbl="Matización" placeholder="Uma frase sua"></label>
+              <label>Baño de color<input class="campo" type="text" name="q3bano" data-lbl="Baño de color" placeholder="Uma frase sua"></label>
+            </div>
+            <label class="nota">Quer deixar uma nota?<textarea name="q3nota" data-lbl="Nota" rows="3"></textarea></label>
+          </fieldset>
+        </div></article>
+
+        <article class="cartao wide rv"><div class="cartao-in">
+          <fieldset class="vt" data-tit="4. Carta nova de preços">
+            <legend><span class="nv-num">4 · </span>Carta nova de preços</legend>
+            <div class="vt-imgs">
+              <figure><img src="img-atualizacao-1208/carta-antes.webp" width="480" height="785" loading="lazy" decoding="async" alt="Carta antiga no celular." style="border-radius:10px">Antes</figure>
+              <figure><img src="img-atualizacao-1208/carta-depois.webp" width="480" height="948" loading="lazy" decoding="async" alt="Carta nova no celular." style="border-radius:10px">Agora</figure>
+            </div>
+            <p class="vt-q" id="q4-t">Gostou da carta nova?</p>
+            <div class="ops" role="radiogroup" aria-labelledby="q4-t" data-lbl="Resposta">
+              <label class="op"><input type="radio" name="q4" value="Gostei assim"><span class="bola"></span><span class="txt">Gostei assim</span></label>
+              <label class="op"><input type="radio" name="q4" value="Gostei, mas quero ajustes"><span class="bola"></span><span class="txt">Gostei, mas quero ajustes<small>conte quais na nota abaixo</small></span></label>
+              <label class="op"><input type="radio" name="q4" value="Prefiro a antiga"><span class="bola"></span><span class="txt">Prefiro a antiga</span></label>
+            </div>
+            <label class="nota">Quer deixar uma nota?<textarea name="q4nota" data-lbl="Nota" rows="3"></textarea></label>
+          </fieldset>
+        </div></article>
+
+        <article class="cartao wide rv"><div class="cartao-in">
+          <fieldset class="vt" data-tit="5. Página de links">
+            <legend><span class="nv-num">5 · </span>Página de links</legend>
+            <div class="vt-imgs" style="grid-template-columns:minmax(0,200px);justify-content:center">
+              <figure><img src="img-atualizacao-1208/links.webp" width="363" height="786" loading="lazy" decoding="async" alt="Página de links no celular." style="border-radius:10px">julianaoliveira.es/links</figure>
+            </div>
+            <p class="vt-q" id="q5-t">A página de links está aprovada?</p>
+            <div class="ops" role="radiogroup" aria-labelledby="q5-t" data-lbl="Resposta">
+              <label class="op"><input type="radio" name="q5" value="Aprovada assim"><span class="bola"></span><span class="txt">Aprovada assim</span></label>
+              <label class="op"><input type="radio" name="q5" value="Aprovada, com ajustes"><span class="bola"></span><span class="txt">Aprovada, com ajustes<small>conte quais na nota abaixo</small></span></label>
+              <label class="op"><input type="radio" name="q5" value="Prefiro voltar ao link direto do WhatsApp"><span class="bola"></span><span class="txt">Prefiro voltar ao link direto do WhatsApp</span></label>
+            </div>
+            <label class="nota">Quer deixar uma nota?<textarea name="q5nota" data-lbl="Nota" rows="3"></textarea></label>
+          </fieldset>
+        </div></article>
+
+        <article class="cartao wide rv"><div class="cartao-in">
+          <fieldset class="vt" data-tit="6. Botão de contato e categoria">
+            <legend><span class="nv-num">6 · </span>Botão de contato e categoria</legend>
+            <p class="desc">O Instagram deixa pôr no perfil um botão do WhatsApp e o endereço do salão. Também dá para trocar a categoria «Saúde/beleza» por «Cabeleireiro», se aparecer na lista.</p>
+            <p class="vt-q" id="q6-t">Posso ativar?</p>
+            <div class="ops" role="radiogroup" aria-labelledby="q6-t" data-lbl="Resposta">
+              <label class="op"><input type="radio" name="q6" value="Sim"><span class="bola"></span><span class="txt">Sim</span></label>
+              <label class="op"><input type="radio" name="q6" value="Não"><span class="bola"></span><span class="txt">Não</span></label>
+              <label class="op"><input type="radio" name="q6" value="Depois"><span class="bola"></span><span class="txt">Depois</span></label>
+            </div>
+            <label class="nota">Quer deixar uma nota?<textarea name="q6nota" data-lbl="Nota" rows="3"></textarea></label>
+          </fieldset>
+        </div></article>
+
+        <article class="cartao wide rv"><div class="cartao-in">
+          <fieldset class="vt" data-tit="7. Algo mais">
+            <legend><span class="nv-num">7 · </span>Algo mais?</legend>
+            <label class="nota">Algo que você quer mudar, tirar ou acrescentar?<textarea name="q7" data-lbl="Resposta" rows="4"></textarea></label>
+          </fieldset>
+        </div></article>
+      </form>
+
+      <div class="enviar rv">
+        <div class="enviar-in">
+          <h3>Me manda suas respostas</h3>
+          <p>Elas ficam guardadas neste celular, mesmo se você fechar a página. Nada é enviado sozinho: você escolhe quando mandar.</p>
+          <div class="acoes">
+            <button class="b" type="button" id="bt-copiar-resp"><span>Copiar minhas respostas<small>para colar na nossa conversa</small></span><span class="ic"><svg aria-hidden="true"><use href="#copia"/></svg></span></button>
+            <a class="b o" id="bt-whats" href="https://wa.me/" target="_blank" rel="noopener"><span>Enviar pelo WhatsApp<small>você escolhe o meu contato</small></span><span class="ic"><svg aria-hidden="true"><use href="#seta"/></svg></span></a>
+          </div>
+          <div class="enviar-msg" id="enviar-msg" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="fecho rv">
+        <div class="losango" aria-hidden="true" style="width:180px;margin:0"><i></i></div>
+        <span class="ass">Diogo</span>
+        <span>Qualquer dúvida, me chama.</span>
+      </div>
+    </section>
+    <!-- FIM-1208 -->
+
     <h2 class="trilha-tit rv">Passo a passo · entregue</h2>
 
     <div class="trilha-box" id="trilha">
@@ -346,7 +628,7 @@
             <div class="col">
             <div class="cab"><span class="eyebrow">Etapa 2</span><span class="pronto"><svg aria-hidden="true"><use href="#pronto"/></svg>Pronto</span></div>
             <h3 id="t-carta">Sua carta digital</h3>
-            <p class="desc">É a carta de serviços e preços que as clientes abrem no celular. Funciona no site e pelo QR do cartel. <strong>Está no ar.</strong></p>
+            <p class="desc">É a carta de serviços e preços que as clientes abrem no celular. Funciona no site e pelo QR do cartel. <strong>Está no ar.</strong> Em 08/12 ganhou cara nova, com os mesmos preços (<a href="#t-ad3">ver antes e depois</a>).</p>
             <p class="url">julianaoliveira.es/carta</p>
             <div class="acoes">
               <a class="b" href="https://julianaoliveira.es/carta/" target="_blank" rel="noopener">Abrir a carta<span class="ic"><svg aria-hidden="true"><use href="#seta"/></svg></span></a>
@@ -354,7 +636,7 @@
             </div>
             </div>
             <figure class="palco">
-              <div class="tel"><img src="img/carta.webp" width="600" height="1108" loading="lazy" decoding="async" alt="Prévia da carta digital no celular."></div>
+              <div class="tel"><img src="img-atualizacao-1208/carta-depois.webp" width="480" height="948" loading="lazy" decoding="async" alt="Prévia da carta digital nova no celular."></div>
             </figure>
             <div class="full msg-box">
               <p class="copiar-msg" id="copiar-msg" role="status" aria-live="polite"></p>
@@ -421,10 +703,11 @@
             <div class="col">
             <div class="cab"><span class="eyebrow">Etapa 4</span><span class="pronto"><svg aria-hidden="true"><use href="#pronto"/></svg>Pronto</span></div>
             <h3 id="t-site">Seu site</h3>
-            <p class="desc">O site completo, com fotos, perguntas frequentes e o botão do WhatsApp.</p>
+            <p class="desc">O site completo, com fotos, perguntas frequentes e o botão do WhatsApp. <strong>Novo em 07/12:</strong> a página de links, que abre pelo link da sua bio.</p>
             <p class="url">julianaoliveira.es</p>
-            <div class="acoes um">
+            <div class="acoes">
               <a class="b" href="https://julianaoliveira.es/" target="_blank" rel="noopener">Abrir o site<span class="ic"><svg aria-hidden="true"><use href="#seta"/></svg></span></a>
+              <a class="b o" href="https://julianaoliveira.es/links/" target="_blank" rel="noopener">Página de links<span class="ic"><svg aria-hidden="true"><use href="#seta"/></svg></span></a>
             </div>
             </div>
             <figure class="palco">
@@ -441,10 +724,11 @@
           <div class="cartao-in">
             <div class="cab">
               <span class="eyebrow">Etapa 5</span>
-              <span class="pronto"><svg aria-hidden="true"><use href="#pronto"/></svg>Pronto para aplicar</span>
+              <span class="pronto"><svg aria-hidden="true"><use href="#pronto"/></svg>Quase tudo aplicado · 08/12</span>
             </div>
             <h3 id="t-insta">Sua assinatura e o seu Instagram</h3>
             <p class="desc">Para quem chega pelo Instagram sentir na hora que é a mesma profissional do site e da carta, eu desenhei a sua assinatura, os 6 destaques e organizei a vitrine do seu perfil com as fotos reais do salão.</p>
+            <p class="porque"><span>Aqui embaixo está a proposta que você viu. Como ficou de verdade no seu perfil está em <a href="#novidades">Novidades de 08/12</a>.</span></p>
 
             <div class="brand-showcase">
               <div class="brand-piece">
@@ -537,6 +821,8 @@
           <li><div><b>Abre rápido no celular.</b> <span>Nota 98 de 100 no teste de velocidade do Google. <i>03/12</i> <a class="ver" href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fjulianaoliveira.es%2F" target="_blank" rel="noopener">Ver o teste</a></span></div></li>
           <li><div><b>Preços iguais aos da carta.</b> <span>O site e a carta digital mostram os mesmos valores. <i>03/12</i> <a class="ver" href="https://julianaoliveira.es/carta/" target="_blank" rel="noopener">Ver a carta</a> <a class="ver" href="https://julianaoliveira.es/#servicios" target="_blank" rel="noopener">Ver no site</a></span></div></li>
           <li><div><b>Página de erro e «Cómo llegar» feitas para você.</b> <span>Quem erra o endereço ou quer chegar ao salão encontra o caminho. <i>03/12</i> <a class="ver" href="https://julianaoliveira.es/pagina-que-nao-existe" target="_blank" rel="noopener">Ver a página de erro</a> <a class="ver" href="https://julianaoliveira.es/#donde" target="_blank" rel="noopener">Ver «Cómo llegar»</a></span></div></li>
+          <li><div><b>Página de links para o Instagram.</b> <span>O link da bio leva a uma página com WhatsApp (mensagem pronta «vi tu Instagram»), preços, como chegar e o site. <i>07/12</i> <a class="ver" href="https://julianaoliveira.es/links/" target="_blank" rel="noopener">Ver a página</a></span></div></li>
+          <li><div><b>Carta com o preço do seu comprimento.</b> <span>A cliente escolhe Corto, Medio ou Largo e vê o preço dela. Mesmos serviços e preços de antes. <i>08/12</i> <a class="ver" href="https://julianaoliveira.es/carta/" target="_blank" rel="noopener">Ver a carta</a></span></div></li>
         </ul>
       </div>
     </article>
@@ -550,6 +836,22 @@
             <div class="cab"><span class="eyebrow">Próxima etapa</span><span class="preparo"><span class="pulso" aria-hidden="true"></span>Em preparo</span></div>
             <h3 id="t-google">Ficha no Google e novos posts</h3>
             <p class="desc">Estou preparando a sua ficha no Google e a próxima leva de posts do Instagram; assim que estiverem prontos, aparecem aqui.</p>
+          </div>
+        </article>
+      </li>
+      <li class="etapa prep">
+        <div class="no" aria-hidden="true"><span>7</span></div>
+        <article class="cartao prep rv" aria-labelledby="t-falta">
+          <div class="cartao-in">
+            <div class="cab"><span class="eyebrow">Instagram · o que falta</span><span class="preparo"><span class="pulso" aria-hidden="true"></span>Em andamento</span></div>
+            <h3 id="t-falta">O que ainda falta no Instagram</h3>
+            <ul class="lista">
+              <li><div><b>Testar os botões de link dentro dos destaques.</b> <span>Comigo.</span></div></li>
+              <li><div><b>Botão de contato e categoria do perfil.</b> <span>Espera a sua resposta (<a href="#preciso">pergunta 6</a>).</span></div></li>
+              <li><div><b>Uma frase para os nomes técnicos da carta.</b> <span>Com você (<a href="#preciso">pergunta 3</a>).</span></div></li>
+              <li><div><b>Destaque de Depilación.</b> <span>Com você (<a href="#preciso">pergunta 1</a>).</span></div></li>
+              <li><div><b>«Balayage» na bio e na carta.</b> <span>Com você (<a href="#preciso">pergunta 2</a>).</span></div></li>
+            </ul>
           </div>
         </article>
       </li>
@@ -699,6 +1001,69 @@
       });
     });
     var a=document.querySelector('.ig-ver button[data-v="B"]'); if(a) a.style.opacity='.6';
+  })();
+
+  /* Respostas de 08/12: guardadas neste aparelho; só saem quando ela toca em Copiar ou WhatsApp */
+  (function(){
+    var form = document.getElementById('respostas'); if (!form) return;
+    var CH = 'central-juliana-respostas-1208';
+    var campos = [].slice.call(form.querySelectorAll('[name]'));
+    var salvo = {};
+    try { salvo = JSON.parse(localStorage.getItem(CH) || '{}') || {}; } catch (e) { salvo = {}; }
+    campos.forEach(function(c){
+      if (!(c.name in salvo)) return;
+      if (c.type === 'radio') c.checked = salvo[c.name] === c.value; else c.value = salvo[c.name];
+    });
+    function guarda(){
+      var o = {};
+      campos.forEach(function(c){ if (c.type === 'radio') { if (c.checked) o[c.name] = c.value; } else if (c.value.trim()) o[c.name] = c.value; });
+      try { localStorage.setItem(CH, JSON.stringify(o)); } catch (e) {}
+    }
+    form.addEventListener('input', guarda);
+    form.addEventListener('change', guarda);
+    form.querySelectorAll('.op input[type=text]').forEach(function(t){
+      t.addEventListener('input', function(){ var r = t.closest('.op').querySelector('input[type=radio]'); if (t.value.trim() && !r.checked) { r.checked = true; guarda(); } });
+    });
+    function texto(){
+      var out = ['Respostas da Juliana · Central de 08/12'];
+      form.querySelectorAll('fieldset.vt').forEach(function(fs){
+        var linhas = [], visto = {};
+        fs.querySelectorAll('[name]').forEach(function(c){
+          if (c.type === 'radio') {
+            if (visto[c.name]) return; visto[c.name] = 1;
+            var m = fs.querySelector('input[name="' + c.name + '"]:checked'); if (!m) return;
+            var extra = m.closest('.op').querySelector('input[type=text]');
+            linhas.push('- ' + m.closest('.ops').getAttribute('data-lbl') + ': ' + m.value + (extra && extra.value.trim() ? ' ' + extra.value.trim() : ''));
+          } else if (!c.closest('.op') && c.value.trim()) {
+            linhas.push('- ' + c.getAttribute('data-lbl') + ': ' + c.value.trim());
+          }
+        });
+        out.push('', fs.getAttribute('data-tit'), linhas.length ? linhas.join('\n') : '- (sem resposta)');
+      });
+      return out.join('\n');
+    }
+    var st = document.getElementById('enviar-msg');
+    function copiado(){ st.textContent = 'Copiado! Agora é só colar na nossa conversa.'; }
+    function manual(t){
+      st.textContent = 'Não consegui copiar sozinho. Segure o texto abaixo e escolha «Copiar»:';
+      var ta = document.createElement('textarea'); ta.readOnly = true; ta.value = t; ta.setAttribute('aria-label', 'Suas respostas');
+      st.appendChild(ta); ta.focus(); ta.select();
+    }
+    function planoB(t){
+      var ok = false;
+      try {
+        var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+        ok = document.execCommand('copy'); document.body.removeChild(ta);
+      } catch (e) { ok = false; }
+      if (ok) copiado(); else manual(t);
+    }
+    document.getElementById('bt-copiar-resp').addEventListener('click', function(){
+      var t = texto(); st.textContent = '';
+      if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(t).then(copiado, function(){ planoB(t); }); return; }
+      planoB(t);
+    });
+    document.getElementById('bt-whats').addEventListener('click', function(){ this.href = 'https://wa.me/?text=' + encodeURIComponent(texto()); });
   })();
 </script>
 </body>
