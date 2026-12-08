@@ -88,7 +88,7 @@ h2 small{display:block;margin-top:4px;font:400 13px/1.4 var(--body);color:var(--
 .n i{display:block;font-style:normal;font-size:13px;color:var(--suave);margin-top:2px}
 .ld{flex:1 1 18px;min-width:18px;margin:0 10px;border-bottom:1.5px dotted var(--fio);opacity:.8;transform:translateY(-.28em)}
 .pr{flex:none;font-weight:600;font-size:17px;text-align:right}
-.d{font-size:11px;font-weight:500;letter-spacing:.06em;color:var(--suave);margin-right:4px}
+.d{font-size:11px;font-weight:500;letter-spacing:.06em;color:var(--suave)}
 .cons{font-weight:500;font-size:14px;color:var(--suave)}
 .rowT{display:block}
 .rowT .n{margin-bottom:10px}
@@ -131,7 +131,8 @@ footer .web{display:inline-flex;align-items:center;min-height:48px;padding:0 6px
 .cta a:active{transform:scale(.98)}
 .cta svg{width:20px;height:20px;fill:var(--ouro);flex:none}
 .cta small{display:block;margin-top:5px;text-align:center;font-size:11.5px;color:var(--suave)}
-:focus-visible{outline:2px solid var(--fio);outline-offset:2px}
+:focus-visible{outline:2px solid var(--ameixa);outline-offset:2px}
+.cta :focus-visible,.cta:focus-visible{outline-color:var(--ouro)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 </style>
 </head>
@@ -146,7 +147,7 @@ footer .web{display:inline-flex;align-items:center;min-height:48px;padding:0 6px
 </header>
 <nav aria-label="Categorías"><div class="tabs" id="nav"></div></nav>
 <div class="w">
-  <div class="len" role="group" aria-label="Tu pelo"><p><b>Tu pelo</b>Elige el largo para ver tu precio.</p><div id="len"></div></div>
+  <div class="len" role="group" aria-label="Tu pelo"><p><b>Tu pelo</b>Elige el largo para ver tu precio de mechas y color.</p><div id="len"></div></div>
   <main id="m"></main>
   <footer id="contacto">
     <div class="fio" aria-hidden="true"><i></i><b></b><i></i></div>
@@ -180,7 +181,7 @@ footer .web{display:inline-flex;align-items:center;min-height:48px;padding:0 6px
   var RM=matchMedia("(prefers-reduced-motion: reduce)");
   var $=function(s){return document.querySelector(s)};
   // valor ausente vira «Consultar» em vez de «undefined €»
-  var pr=function(v){if(v==null||v==="")return '<span class="cons">Consultar</span>';var s=String(v);return s.indexOf("desde")===0?'<span class="d">desde</span>'+s.slice(6)+" €":s+" €"};
+  var pr=function(v){if(v==null||v==="")return '<span class="cons">Consultar</span>';var s=String(v);return s.indexOf("desde")===0?'<span class="d">desde</span> '+s.slice(6)+" €":s+" €"};
   var LD='<span class="ld" aria-hidden="true"></span>';
   function nm(n,sub){return '<div class="n">'+n+(sub?'<i>'+sub+'</i>':'')+'</div>'}
   function tri(v,c){return '<div class="tri">'+c.map(function(x,i){return '<div><span>'+x+'</span><b class="num">'+pr(v[i])+'</b></div>'}).join("")+'</div>'}
@@ -205,10 +206,10 @@ footer .web{display:inline-flex;align-items:center;min-height:48px;padding:0 6px
     nav.querySelectorAll("a").forEach(function(a){var s=a.hash==="#"+id;a.setAttribute("aria-current",String(s));if(s)on=a});
     if(on)nav.scrollTo({left:on.offsetLeft-(nav.clientWidth-on.offsetWidth)/2,behavior:RM.matches?"auto":"smooth"})}
   var io;function watch(){if(io)io.disconnect();
-    io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)ativa(e.target.id)})},{rootMargin:"-30% 0px -60% 0px"});
+    io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)ativa(e.target.id)})},{rootMargin:"-25% 0px -74% 0px"});
     ORDEN.forEach(function(k){io.observe($("#"+k))})}
   // no fim da página a última secção nunca chega à faixa do observer
-  addEventListener("scroll",function(){if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)ativa(ORDEN[ORDEN.length-1])},{passive:true});
+  addEventListener("scroll",function(){if(scrollY<50)ativa(ORDEN[0]);if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)ativa(ORDEN[ORDEN.length-1])},{passive:true});
   $("#nav").innerHTML=ORDEN.map(function(k){return '<a href="#'+k+'"'+(k==="mechas"?' class="es"':'')+'>'+NAV[k]+'</a>'}).join("");
   $("#nav").addEventListener("click",function(e){var a=e.target.closest("a");if(a)ativa(a.hash.slice(1))});
   LEN.forEach(function(c,i){var b=document.createElement("button");b.type="button";b.textContent=c;b.dataset.i=i;b.setAttribute("aria-pressed","false");
