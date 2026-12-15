@@ -19,6 +19,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:16px;p
 .o[data-v="Gostei"]{border-color:var(--ok)}.o[data-v="Não"]{opacity:.45}.o[data-v="Também serve"]{border-color:var(--au)}
 .ims{display:flex;gap:6px;align-items:flex-start}.ims img{width:100%;flex:1;border-radius:6px;cursor:zoom-in;border:1px solid var(--line);display:block}
 .row{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.row img{width:150px;flex:none;border-radius:6px;cursor:zoom-in;scroll-snap-align:start;border:1px solid var(--line)}
+.qq{display:grid;gap:12px}.qq .o[data-v]:not([data-v='']){border-color:var(--ok);opacity:1}
 .sub{font-weight:700;margin:16px 0 8px}
 .nm{font-weight:700;margin:0;font-size:15px}
 .bt{display:flex;gap:6px;flex-wrap:wrap}
@@ -59,12 +60,19 @@ const D=[
   o:[['Opção 1',['23-ondas']],['Opção 2',['23-ondas2']],['Opção 3',['23-cobre']],['Opção 4',['23-story']],['Opção 5',['23-story-antes']]]},
  {id:'24',t:'Quinta 24 · Feliz Navidad',tg:['f'],q:'Um post para agradecer às suas clientes.',
   o:[['Opção 1',['N1']],['Opção 2',['N5']],['Opção 3',['N0']],['Opção 4',['N2']],['Opção 5',['N3']],['Opção 6',['N4']]]},
+ {id:'g',t:'Sua ficha no Google (Maps)',tg:[],q:'Estou montando a sua ficha própria no Google, a que aparece no Maps quando alguém procura cabeleireira em Alicante. Ela fica no seu nome. Para fechar, preciso de algumas respostas suas. Toque na resposta e, se precisar explicar, use a caixa no final.',
+  qs:[['Onde você atende as clientes hoje?',["C/ General O'Donnell 20, Alicante",'Em outro endereço']],
+      ['No Kama, você trabalha como:',['Autônoma, com clientela minha','Funcionária do salão']],
+      ['Além de você, mais alguém atende clientes no Kama?',['Sim','Não']],
+      ['A ficha nasce na sua conta do Google, para ser sua mesmo se um dia mudar de salão. Você tem uma conta Google que usa?',['Tenho e uso','Não tenho ou não sei']],
+      ['Na ficha entram fotos dos seus resultados, sem rosto. Pode me mandar também 3 ou 4 fotos do espaço e de você trabalhando?',['Mando','Prefiro só os resultados']],
+      ['O Google pede o seu nome visível na entrada. Pode me mandar uma foto da fachada, para eu ver onde caberia uma plaquinha com o seu nome?',['Mando a foto','Prefiro conversar antes']]]},
 ];
 const TG={f:'<span class="tag tf">Feed</span>',s:'<span class="tag ts">Story</span>'};
 const im=(k,a)=>`<img src="img/${k}.jpg" alt="${a}" loading="lazy" tabindex="0">`;
 const opts=(id,os)=>`<div class="g">${os.map(o=>`<div class="o" data-k="${id}|${o[0]}"><div class="ims">${o[1].map(k=>im(k,o[0])).join('')}</div>${os.length>1?`<p class="nm">${o[0]}</p>`:''}<div class="bt">${['Gostei','Também serve','Não'].map(v=>`<button type="button" aria-pressed="false">${v}</button>`).join('')}</div></div>`).join('')}</div>`;
 document.getElementById('dias').innerHTML=D.map(d=>`<section data-d="${d.id}"><h2>${d.t}</h2><div class="tags">${d.tg.map(t=>TG[t]).join('')}</div><p class="que">${d.q}</p>
-${d.row?`<div class="row">${d.row.map((k,i)=>im(k,'Foto '+(i+1)+' de 5')).join('')}</div>`+d.subs.map(s=>`<p class="sub">${s[0]}</p>`+opts(d.id+' · '+s[0],s[1])).join(''):opts(d.id,d.o)}
+${d.row?`<div class="row">${d.row.map((k,i)=>im(k,'Foto '+(i+1)+' de 5')).join('')}</div>`+d.subs.map(s=>`<p class="sub">${s[0]}</p>`+opts(d.id+' · '+s[0],s[1])).join(''):d.qs?`<div class="qq">${d.qs.map(q=>`<div class="o" data-k="${d.id}|${q[0]}"><p class="nm">${q[0]}</p><div class="bt">${q[1].map(v=>`<button type="button" aria-pressed="false">${v}</button>`).join('')}</div></div>`).join('')}</div>`:opts(d.id,d.o)}
 <input class="n" placeholder="Mudaria alguma coisa? (opcional)"></section>`).join('');
 const K='juli-ig-1624';let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
@@ -75,7 +83,7 @@ const lb=document.getElementById('lb');const open=i=>{lb.querySelector('img').sr
 document.addEventListener('click',e=>{if(e.target.matches('main img'))open(e.target);else if(e.target.id=='lbx'||e.target==lb)lb.classList.remove('on')});
 document.addEventListener('keydown',e=>{if(e.key=='Escape')lb.classList.remove('on');if(e.key=='Enter'&&e.target.matches('main img'))open(e.target)});
 document.getElementById('go').addEventListener('click',()=>{let t='Respostas da Juliana · Instagram 16 a 24';
- D.forEach(d=>{const v=Object.keys(S).filter(k=>(k.startsWith(d.id+'|')||k.startsWith(d.id+' · '))&&S[k]).map(k=>'  '+S[k]+': '+k.replace(d.id+'|','').replace(d.id+' · ',''));const n=S['nota|'+d.id];if(v.length||n)t+='\n\n'+d.t+'\n'+v.join('\n')+(n?'\n  Obs.: '+n:'')});
+ D.forEach(d=>{const v=Object.keys(S).filter(k=>(k.startsWith(d.id+'|')||k.startsWith(d.id+' · '))&&S[k]).map(k=>{const q=k.replace(d.id+'|','').replace(d.id+' · ','');return d.qs?'  '+q+' → '+S[k]:'  '+S[k]+': '+q});const n=S['nota|'+d.id];if(v.length||n)t+='\n\n'+d.t+'\n'+v.join('\n')+(n?'\n  Obs.: '+n:'')});
  if(S['nota|final'])t+='\n\nMais: '+S['nota|final'];
  const o=document.getElementById('out');o.textContent=t;o.hidden=false;try{navigator.clipboard.writeText(t).then(()=>o.textContent+='\n\n(Copiado. Cole no WhatsApp e me mande.)').catch(()=>{})}catch(e){}});
 }</script></body></html>
