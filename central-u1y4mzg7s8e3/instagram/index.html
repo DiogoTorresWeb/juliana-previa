@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Juli, seu Instagram de 16 a 24</title>
+<title>Juliana, seu Instagram de 16 a 24 de dezembro</title>
 <meta name="claude:search" content="Página em português para uma cabeleireira escolher os posts de Instagram (em espanhol) de 16 a 24 de dezembro: cada dia com opções, botões Gostei, Também serve e Não, observação por dia, imagens que abrem grandes e um botão que copia as respostas para mandar por WhatsApp.">
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -30,12 +30,12 @@ pre{white-space:pre-wrap;background:#fff;padding:12px;border-radius:8px;border:1
 #lb{position:fixed;inset:0;background:#15100Df0;display:none;align-items:center;justify-content:center;flex-direction:column;z-index:9;padding:16px}#lb.on{display:flex}
 #lb img{max-width:min(94vw,720px);max-height:84vh;border-radius:8px}#lb button{min-height:44px;padding:0 24px;border-radius:10px;border:0;font:600 15px inherit;margin-top:12px}
 </style></head><body><main>
-<h1>Juli, seu Instagram de 16 a 24</h1>
+<h1>Juliana, seu Instagram de 16 a 24 de dezembro</h1>
 <div class="msg">
-<p>Oi Juli! Deixei aqui tudo do Instagram de 16 a 24 de dezembro. Os posts estão em espanhol, para as suas clientes.</p>
-<p>Onde tem mais de uma opção é porque gostei de todas e prefiro que você escolha. Toca em qualquer imagem para ver grande.</p>
-<p>Em cada uma marca <b>Gostei</b>, <b>Também serve</b> ou <b>Não</b>. Se quiser mudar alguma coisa ou seguir outro caminho, escreve na caixinha do dia.</p>
-<p>No final, aperta o botão lá embaixo e me manda no WhatsApp o que ele copiar. 😘</p>
+<p>Olá, Juliana. Aqui estão os posts do seu Instagram de 16 a 24 de dezembro, já em espanhol para as suas clientes.</p>
+<p>Onde há mais de uma opção, as duas servem e a escolha é sua. Toque em qualquer imagem para ver em tamanho grande.</p>
+<p>Em cada uma, marque <b>Gostei</b>, <b>Também serve</b> ou <b>Não</b>. Se quiser mudar algo ou seguir outro caminho, escreva na caixa do dia.</p>
+<p>No final, toque no botão lá embaixo e me mande pelo WhatsApp o texto que ele copiar.</p>
 </div>
 <div id="dias"></div>
 <section><h2>Mais alguma coisa?</h2><input class="n" id="n-final" placeholder="O que quiser me dizer"></section>
@@ -46,10 +46,10 @@ pre{white-space:pre-wrap;background:#fff;padding:12px;border-radius:8px;border:1
 const D=[
  {id:'16',t:'Quarta 16 · Aviso de agenda',tg:['f','s'],q:'Para avisar que mechas e cor vão até terça, dia 22. Vai no feed e nos stories.',
   o:[['Opção 1',['16-feed','16-story']],['Opção 2 · a sua ruiva de 10/12',['16-feed-ruiva2','16-story-ruiva2']],['Opção 3 · a sua ruiva de 11/12',['16-feed-ruiva','16-story-ruiva']]]},
- {id:'17',t:'Quinta 17 · Sua apresentação',tg:['f'],q:'Um carrossel de 5 fotos que fica fixo no topo do seu perfil: quem você é, seu trabalho e como marcar. Assim fica inteiro 👇',
-  row:['cf-A5','cf-c2','cf-c3','cf-c4','cf-c5'],
+ {id:'17',t:'Quinta 17 · Sua apresentação',tg:['f'],q:'Este é um carrossel: um único post com 5 imagens que a cliente passa para o lado. A primeira é a capa e as outras 4 vêm em sequência. É um formato muito usado hoje no Instagram. Ele fica fixo no topo do seu perfil e apresenta quem você é, o seu trabalho e como marcar horário. Abaixo, ele inteiro, na ordem:',
+  row:['cf-A5','cf-c2-t1','cf-c3','cf-c4','cf-c5'],
   subs:[['A capa',[['Capa 1',['cf-A5']],['Capa 2',['cf-A6']],['Capa 3',['cf-A7']]]],
-        ['A segunda foto',[['Ameixa',['cf-c2']],['Clara',['cf-c2b']]]],
+        ['A segunda foto (cor e frase)',[['Ameixa · «Aquí, en Alicante»',['cf-c2-t1']],['Clara · «Aquí, en Alicante»',['cf-c2b-t1']],['Ameixa · «Tu peluquera en Alicante»',['cf-c2-t2']],['Clara · «Tu peluquera en Alicante»',['cf-c2b-t2']]]],
         ['A terceira foto (qual cliente a gente mostra?)',[['Cliente 1',['cf-c3']],['Cliente 2',['cf-c3b']],['Cliente 3',['cf-c3c']],['Ruiva',['cf-c3d']]]]]},
  {id:'18',t:'Sexta 18 · Lembrete',tg:['s'],q:'Lembrar que o último dia de cor é terça, 22.',o:[['Story',['18-story']]]},
  {id:'19',t:'Sábado 19 · Já marcou?',tg:['s'],q:'Para quem ainda não marcou.',o:[['Story',['19-E']]]},
@@ -74,8 +74,8 @@ document.querySelectorAll('input.n').forEach(i=>{const id='nota|'+(i.closest('se
 const lb=document.getElementById('lb');const open=i=>{lb.querySelector('img').src=i.src;lb.classList.add('on')};
 document.addEventListener('click',e=>{if(e.target.matches('main img'))open(e.target);else if(e.target.id=='lbx'||e.target==lb)lb.classList.remove('on')});
 document.addEventListener('keydown',e=>{if(e.key=='Escape')lb.classList.remove('on');if(e.key=='Enter'&&e.target.matches('main img'))open(e.target)});
-document.getElementById('go').addEventListener('click',()=>{let t='Respostas da Juli · Instagram 16 a 24';
+document.getElementById('go').addEventListener('click',()=>{let t='Respostas da Juliana · Instagram 16 a 24';
  D.forEach(d=>{const v=Object.keys(S).filter(k=>(k.startsWith(d.id+'|')||k.startsWith(d.id+' · '))&&S[k]).map(k=>'  '+S[k]+': '+k.replace(d.id+'|','').replace(d.id+' · ',''));const n=S['nota|'+d.id];if(v.length||n)t+='\n\n'+d.t+'\n'+v.join('\n')+(n?'\n  Obs.: '+n:'')});
  if(S['nota|final'])t+='\n\nMais: '+S['nota|final'];
- const o=document.getElementById('out');o.textContent=t;o.hidden=false;try{navigator.clipboard.writeText(t).then(()=>o.textContent+='\n\n(Copiado! Cola no WhatsApp e me manda.)').catch(()=>{})}catch(e){}});
+ const o=document.getElementById('out');o.textContent=t;o.hidden=false;try{navigator.clipboard.writeText(t).then(()=>o.textContent+='\n\n(Copiado. Cole no WhatsApp e me mande.)').catch(()=>{})}catch(e){}});
 }</script></body></html>
