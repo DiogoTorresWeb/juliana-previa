@@ -20,6 +20,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:16px;p
 .ims{display:flex;gap:6px;align-items:flex-start}.ims img{width:100%;flex:1;border-radius:6px;cursor:zoom-in;border:1px solid var(--line);display:block}
 .row{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.row img{width:150px;flex:none;border-radius:6px;cursor:zoom-in;scroll-snap-align:start;border:1px solid var(--line)}
 .qq{display:grid;gap:12px}.qq .o[data-v]:not([data-v='']){border-color:var(--ok);opacity:1}
+.row.um img{width:100%}
 .sub{font-weight:700;margin:16px 0 8px}
 .nm{font-weight:700;margin:0;font-size:15px}
 .bt{display:flex;gap:6px;flex-wrap:wrap}
@@ -33,7 +34,7 @@ pre{white-space:pre-wrap;background:#fff;padding:12px;border-radius:8px;border:1
 </style></head><body><main>
 <h1>Juliana, seu Instagram de 16 a 24 de dezembro</h1>
 <div class="msg">
-<p>Olá, Juliana. Aqui estão os posts do seu Instagram de 16 a 24 de dezembro, já em espanhol para as suas clientes.</p>
+<p>Olá, Juliana. Aqui estão os posts do seu Instagram de 16 a 24 de dezembro, já em espanhol para as suas clientes. No final há também uma primeira ideia para a sua ficha no Google.</p>
 <p>Onde há mais de uma opção, as duas servem e a escolha é sua. Toque em qualquer imagem para ver em tamanho grande.</p>
 <p>Em cada uma, marque <b>Gostei</b>, <b>Também serve</b> ou <b>Não</b>. Se quiser mudar algo ou seguir outro caminho, escreva na caixa do dia.</p>
 <p>No final, toque no botão lá embaixo e me mande pelo WhatsApp o texto que ele copiar.</p>
@@ -60,13 +61,16 @@ const D=[
   o:[['Opção 1',['23-ondas']],['Opção 2',['23-ondas2']],['Opção 3',['23-cobre']],['Opção 4',['23-story']],['Opção 5',['23-story-antes']]]},
  {id:'24',t:'Quinta 24 · Feliz Navidad',tg:['f'],q:'Um post para agradecer às suas clientes.',
   o:[['Opção 1',['N1']],['Opção 2',['N5']],['Opção 3',['N0']],['Opção 4',['N2']],['Opção 5',['N3']],['Opção 6',['N4']]]},
+ {id:'vit',t:'Seu nome na vitrine (ficha do Google)',tg:[],q:'Aproveitei para adiantar uma parte da sua ficha no Google, a que aparece no Maps. Para confirmar que você atende ali, o Google pede um vídeo da entrada com o seu nome visível. A ideia é colocar no vidro do Kama o seu nome em cima, a carta de serviços no meio e o QR da carta digital embaixo. Dentro do salão também entraria o seu nome, discreto, para aparecer no vídeo. As imagens abaixo são uma simulação na foto da fachada: nada foi impresso nem comprado. Quero saber o que você acha, se tem uma ideia melhor e qual dia seria bom para a gente ver isso no salão.',
+  row:['vit-geral'],ph:'Sua opinião, outra ideia ou um dia bom para ver isso no salão',
+  subs:[['Qual tamanho do nome você prefere?',[['Nome menor',['vit-v8']],['Nome na largura da carta',['vit-v8b']]]]]},
 ];
 const TG={f:'<span class="tag tf">Feed</span>',s:'<span class="tag ts">Story</span>'};
 const im=(k,a)=>`<img src="img/${k}.jpg" alt="${a}" loading="lazy" tabindex="0">`;
 const opts=(id,os)=>`<div class="g">${os.map(o=>`<div class="o" data-k="${id}|${o[0]}"><div class="ims">${o[1].map(k=>im(k,o[0])).join('')}</div>${os.length>1?`<p class="nm">${o[0]}</p>`:''}<div class="bt">${['Gostei','Também serve','Não'].map(v=>`<button type="button" aria-pressed="false">${v}</button>`).join('')}</div></div>`).join('')}</div>`;
 document.getElementById('dias').innerHTML=D.map(d=>`<section data-d="${d.id}"><h2>${d.t}</h2><div class="tags">${d.tg.map(t=>TG[t]).join('')}</div><p class="que">${d.q}</p>
-${d.row?`<div class="row">${d.row.map((k,i)=>im(k,'Foto '+(i+1)+' de 5')).join('')}</div>`+d.subs.map(s=>`<p class="sub">${s[0]}</p>`+opts(d.id+' · '+s[0],s[1])).join(''):d.qs?`<div class="qq">${d.qs.map(q=>`<div class="o" data-k="${d.id}|${q[0]}"><p class="nm">${q[0]}</p><div class="bt">${q[1].map(v=>`<button type="button" aria-pressed="false">${v}</button>`).join('')}</div></div>`).join('')}</div>`:opts(d.id,d.o)}
-<input class="n" placeholder="Mudaria alguma coisa? (opcional)"></section>`).join('');
+${d.row?`<div class="row${d.row.length>1?'':' um'}">${d.row.map((k,i)=>im(k,d.row.length>1?'Foto '+(i+1)+' de '+d.row.length:d.t)).join('')}</div>`+d.subs.map(s=>`<p class="sub">${s[0]}</p>`+opts(d.id+' · '+s[0],s[1])).join(''):d.qs?`<div class="qq">${d.qs.map(q=>`<div class="o" data-k="${d.id}|${q[0]}"><p class="nm">${q[0]}</p><div class="bt">${q[1].map(v=>`<button type="button" aria-pressed="false">${v}</button>`).join('')}</div></div>`).join('')}</div>`:opts(d.id,d.o)}
+<input class="n" placeholder="${d.ph||'Mudaria alguma coisa? (opcional)'}"></section>`).join('');
 const K='juli-ig-1624';let S={};try{S=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
 document.querySelectorAll('.o').forEach(o=>{const id=o.dataset.k;const set=v=>{o.dataset.v=v||'';o.querySelectorAll('.bt button').forEach(b=>b.setAttribute('aria-pressed',b.textContent==v))};set(S[id]);
